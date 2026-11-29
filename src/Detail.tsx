@@ -8,6 +8,7 @@ import {
 } from './logic';
 import { TYPE_COLORS, defensiveMatchups } from './types';
 import { Spinner, TypePill } from './ui';
+import { goBack, goHome, openPokemon } from './router';
 
 type Tab = 'info' | 'moves' | 'evo' | 'where';
 const TABS: { id: Tab; label: string }[] = [
@@ -50,7 +51,6 @@ export function Detail({ game, speciesId }: { game: Game; speciesId: number }) {
   useEffect(() => { window.scrollTo(0, 0); }, [speciesId]);
 
   const pickTab = (t: Tab) => { setTab(t); store.set('dex.tab', t); };
-  const goBack = () => (history.length > 1 ? history.back() : (window.location.hash = '#/'));
 
   const pokemon = forms[formIdx];
   const types = pokemon ? typesInGame(pokemon, game) : [];
@@ -60,7 +60,16 @@ export function Detail({ game, speciesId }: { game: Game; speciesId: number }) {
   return (
     <div className="screen detail" style={{ ['--accent' as any]: accent }}>
       <div className="detail-hero">
-        <button className="back-btn" onClick={goBack} aria-label="Back">‹</button>
+        <div className="nav-btns">
+          <button className="nav-btn" onClick={goBack} aria-label="Back">‹</button>
+          <button className="nav-btn" onClick={goHome} aria-label="Home">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M3 10.5 12 3l9 7.5" />
+              <path d="M5.5 9v11h13V9" />
+              <path d="M10 20v-6h4v6" />
+            </svg>
+          </button>
+        </div>
         {pokemon ? (
           <>
             <img className="hero-art" src={pokemon.sprites?.other?.['official-artwork']?.front_default ?? artworkUrl(pokemon.id)} alt={name} />
@@ -283,7 +292,7 @@ function EvoTab({ game, species, currentId }: { game: Game; species: any; curren
 
   const renderNode = (n: EvoNode): React.ReactNode => (
     <div className="evo-branch" key={n.speciesId}>
-      <a className={`evo-mon${n.speciesId === currentId ? ' current' : ''}${inGame && !inGame.has(n.speciesId) ? ' absent' : ''}`} href={`#/p/${n.speciesId}`}>
+      <a className={`evo-mon${n.speciesId === currentId ? ' current' : ''}${inGame && !inGame.has(n.speciesId) ? ' absent' : ''}`} href={`#/p/${n.speciesId}`} onClick={(e) => openPokemon(n.speciesId, e)}>
         <img src={spriteUrl(n.speciesId)} alt="" width={72} height={72} />
         <span>{pretty(n.name)}</span>
         {inGame && !inGame.has(n.speciesId) && <small>Not in {game.region} Dex</small>}

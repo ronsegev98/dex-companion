@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Game } from './games';
 import { loadGameDex, loadNationalDex, pretty, spriteUrl, type DexEntry } from './api';
 import { GameSwatch } from './GamePicker';
 import { TypePill } from './ui';
+import { openPokemon } from './router';
 
 type Scope = 'game' | 'all';
 
@@ -11,6 +12,18 @@ export function DexList({ game, onChangeGame, hidden }: { game: Game; onChangeGa
   const [query, setQuery] = useState('');
   const [lists, setLists] = useState<Partial<Record<Scope, DexEntry[]>>>({});
   const [error, setError] = useState<string | null>(null);
+  const savedScroll = useRef(0);
+
+  // Remember where you were in the list while a Pokémon page is open, and return there.
+  useLayoutEffect(() => {
+    if (!hidden) window.scrollTo(0, savedScroll.current);
+  }, [hidden]);
+  useEffect(() => {
+    if (hidden) return;
+    const onScroll = () => { savedScroll.current = window.scrollY; };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [hidden]);
 
   useEffect(() => {
     setLists({});
@@ -71,7 +84,7 @@ export function DexList({ game, onChangeGame, hidden }: { game: Game; onChangeGa
       <ul className="dex-list">
         {filtered.map((p) => (
           <li key={p.speciesId}>
-            <a className="dex-row" href={`#/p/${p.speciesId}`}>
+            <a className="dex-row" href={`#/p/${p.speciesId}`} onClick={(e) => openPokemon(p.speciesId, e)}>
               <img src={spriteUrl(p.pokemonId)} alt="" loading="lazy" width={64} height={64} />
               <span className="dex-row-main">
                 <span className="dex-num">#{String(p.speciesId).padStart(4, '0')}</span>

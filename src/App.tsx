@@ -14,8 +14,13 @@ function useHashRoute() {
   const [hash, setHash] = useState(() => window.location.hash);
   useEffect(() => {
     const on = () => setHash(window.location.hash);
+    // hashchange: our own navigation; popstate: the Back gesture / Home jumping back in history.
     window.addEventListener('hashchange', on);
-    return () => window.removeEventListener('hashchange', on);
+    window.addEventListener('popstate', on);
+    return () => {
+      window.removeEventListener('hashchange', on);
+      window.removeEventListener('popstate', on);
+    };
   }, []);
   const m = hash.match(/^#\/p\/(\d+)/);
   return m ? Number(m[1]) : null;
