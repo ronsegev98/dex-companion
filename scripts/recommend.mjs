@@ -43,13 +43,22 @@ const GAMES = {
   platinum: { gen: 4, vg: 'platinum', versions: ['platinum'] },
   'heartgold-soulsilver': { gen: 4, vg: 'heartgold-soulsilver', versions: ['heartgold', 'soulsilver'] },
   // Black & White only has Unova Pokémon until after the Champion (older ones in the data are post-game).
-  'black-white': { gen: 5, vg: 'black-white', versions: ['black', 'white'], minSpeciesId: 494 },
+  'black-white': {
+    gen: 5, vg: 'black-white', versions: ['black', 'white'], minSpeciesId: 494,
+    // The Striaton monkey isn't your pick: you get the one strong against your starter.
+    fixedChoice: { group: 'dreamyard-area', byStarter: { snivy: 'pansear', tepig: 'panpour', oshawott: 'pansage' } },
+  },
   'black-2-white-2': { gen: 5, vg: 'black-2-white-2', versions: ['black-2', 'white-2'] },
   // X & Y: Professor Sycamore also gives you one Kanto starter before the 3rd gym.
-  'x-y': { gen: 6, vg: 'x-y', versions: ['x', 'y'], extraStarters: ['bulbasaur', 'charmander', 'squirtle'] },
+  'x-y': {
+    gen: 6, vg: 'x-y', versions: ['x', 'y'], extraStarters: ['bulbasaur', 'charmander', 'squirtle'],
+    // Sycamore lets you pick ONE Kanto starter, so the Guide asks which one you took.
+    picker: { label: 'Your Kanto starter', group: 'lumiose-city-area', options: ['bulbasaur', 'charmander', 'squirtle'] },
+  },
   'omega-ruby-alpha-sapphire': { gen: 6, vg: 'omega-ruby-alpha-sapphire', versions: ['omega-ruby', 'alpha-sapphire'] },
-  'sun-moon': { gen: 7, vg: 'sun-moon', versions: ['sun', 'moon'], regional: 'alola' },
-  'ultra-sun-ultra-moon': { gen: 7, vg: 'ultra-sun-ultra-moon', versions: ['ultra-sun', 'ultra-moon'], regional: 'alola' },
+  // Alola's fossils are sold, so you can have more than one: not a one-time choice.
+  'sun-moon': { gen: 7, vg: 'sun-moon', versions: ['sun', 'moon'], regional: 'alola', freeChoiceAreas: ['alola-route-8-fossil-restoration-center'] },
+  'ultra-sun-ultra-moon': { gen: 7, vg: 'ultra-sun-ultra-moon', versions: ['ultra-sun', 'ultra-moon'], regional: 'alola', freeChoiceAreas: ['alola-route-8-fossil-restoration-center'] },
 };
 const VG_ORDER = [
   'red-blue', 'yellow', 'gold-silver', 'crystal', 'ruby-sapphire', 'emerald', 'firered-leafgreen',
@@ -196,6 +205,9 @@ async function build(gameId) {
   const areaData = new Map(await pool(allAreas, 8, async (a) => [a, await get(`location-area/${a}`)]));
 
   const out = { game: gameId, generated: new Date().toISOString().slice(0, 10), starters: cp.starters, versions: {} };
+  if (g.picker) out.picker = { label: g.picker.label, options: g.picker.options };
+  // One team "path" per starter (and per picker option): what you chose once stays chosen at every later gym.
+  const paths = cp.starters.flatMap((st) => (g.picker ? g.picker.options.map((o) => ({ key: `${st}+${o}`, starter: st, pick: o })) : [{ key: st, starter: st }]));
 
   for (const version of g.versions) {
     // speciesName -> earliest sighting { k, area, method, form, choiceGroup }
@@ -204,6 +216,15 @@ async function build(gameId) {
     for (const s of cp.starters) found.set(s, { k: 0, area: 'starter', method: 'gift', form: s });
     const checkpointsOut = [];
     const items = new Set();
+    // Branching evolutions (Eevee, Kirlia, Tyrogue…): once a branch is taken, later gyms keep it.
+    const branchLock = new Map();
+    // Per path: choice group (fossils, gift starters) -> the species you took.
+    const choiceLock = new Map(paths.map((pt) => {
+      const m = new Map();
+      if (g.picker) m.set(g.picker.group, pt.pick);
+      if (g.fixedChoice) m.set(g.fixedChoice.group, g.fixedChoice.byStarter[pt.starter]);
+      return [pt.key, m];
+    }));
 
     for (let k = 0; k < cp.checkpoints.length; k++) {
       const c = cp.checkpoints[k];
@@ -244,7 +265,7 @@ async function build(gameId) {
             }
           }
           // Several different gifts in one place = pick one of them (fossils, Kanto starters in X & Y).
-          if (new Set(giftsHere).size > 1) for (const s of giftsHere) { const f = found.get(s); if (f && !f.choiceGroup) f.choiceGroup = areaName; }
+          if (new Set(giftsHere).size > 1 && !(g.freeChoiceAreas ?? []).includes(areaName)) for (const s of giftsHere) { const f = found.get(s); if (f && !f.choiceGroup) f.choiceGroup = areaName; }
         }
       }
 
@@ -265,12 +286,15 @@ async function build(gameId) {
         let familyRoot = chain.chain.species.name;
         for (let guard = 0; node && guard < 3; guard++) {
           let next = null;
+          const locked = branchLock.get(node.species.name);
           for (const child of node.evolves_to) {
+            if (locked && child.species.name !== locked) continue;
             if (idFromUrl(child.species.url) > ({ 4: 493, 5: 649, 6: 721, 7: 807 })[g.gen]) continue;
             const via = rulesFor(child.evolution_details, g.vg).map((r) => canEvolve(r, k, cap, items, g.gen)).find(Boolean);
             if (via) { next = { child, via }; break; }
           }
           if (!next) break;
+          if (node.evolves_to.length > 1) branchLock.set(node.species.name, next.child.species.name);
           node = next.child;
           how.push(`${pretty(next.child.species.name)} (${next.via})`);
           form = await pickForm(next.child.species.name, g.regional, form);
@@ -298,10 +322,15 @@ async function build(gameId) {
       };
 
       const teamsByStarter = {};
-      for (const starter of cp.starters) {
-        const pool_ = candidates.filter((m) => !starters.has(m.family) || m.family === starter);
+      for (const { key, starter, pick } of paths) {
+        const lock = choiceLock.get(key);
+        const pool_ = candidates.filter((m) => (!starters.has(m.family) || m.family === starter)
+          && !(m.choiceGroup && lock.has(m.choiceGroup) && lock.get(m.choiceGroup) !== m.base));
         const mine = pool_.find((m) => m.family === starter);
         const team = mine ? [mine] : [];
+        // The second starter you picked (X & Y's Kanto starter) is on your team too, once you have it.
+        const second = pick && pool_.find((m) => m.base === pick);
+        if (second) team.push(second);
         const usedFamilies = new Set(team.map((m) => m.family));
         const usedGroups = new Set();
         while (team.length < 6) {
@@ -320,7 +349,8 @@ async function build(gameId) {
           if (!best) break;
           team.push(best); usedFamilies.add(best.family); if (best.choiceGroup) usedGroups.add(best.choiceGroup);
         }
-        teamsByStarter[starter] = team.map((m) => {
+        for (const m of team) if (m.choiceGroup && !lock.has(m.choiceGroup)) lock.set(m.choiceGroup, m.base);
+        teamsByStarter[key] = team.map((m) => {
           const sc = score(m);
           const why = [];
           if (sc.hits.length) why.push(`Super effective vs ${sc.hits.map(pretty).join('/')}`);
@@ -328,7 +358,8 @@ async function build(gameId) {
           if (sc.weakTo.length && opp.length <= 3) why.push(`Careful: weak to ${sc.weakTo.map(pretty).join('/')}`);
           return {
             speciesId: m.speciesId, pokemonId: m.pokemonId, name: m.species, types: m.types, bst: m.bst,
-            catch: m.family === starter && starters.has(m.family) ? 'Your starter' : `${pretty(m.base)}: ${pretty(m.catchAt.replace(/-area$/, ''))} (${METHOD_LABEL[m.method] ?? pretty(m.method)})`,
+            catch: m.family === starter && starters.has(m.family) ? 'Your starter'
+              : `${pretty(m.base)}: ${pretty(m.catchAt.replace(/-area$/, ''))} (${METHOD_LABEL[m.method] ?? pretty(m.method)})${m.choiceGroup && !(g.picker && m.choiceGroup === g.picker.group) && !(g.fixedChoice && m.choiceGroup === g.fixedChoice.group) ? ' — one-time choice' : ''}`,
             evolve: m.how,
             why,
           };

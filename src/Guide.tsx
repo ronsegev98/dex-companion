@@ -11,13 +11,24 @@ interface RecMember {
   catch: string; evolve: string[]; why: string[];
 }
 interface Checkpoint { id: string; label: string; place: string; opponents: string[]; aceLevel: number; teams: Record<string, RecMember[]> }
-interface Recs { game: string; starters: string[]; versions: Record<string, Checkpoint[]> }
+interface Recs {
+  game: string; starters: string[]; versions: Record<string, Checkpoint[]>;
+  /** A second one-time pick, e.g. X & Y's Kanto starter. Teams are keyed "<starter>+<pick>". */
+  picker?: { label: string; options: string[] };
+}
 
-interface Prefs { version?: string; starter?: string; checkpoint?: string }
+interface Prefs { version?: string; starter?: string; pick?: string; checkpoint?: string }
 const prefsKey = (gameId: string) => `dex.guide.${gameId}`;
 const readPrefs = (gameId: string): Prefs => { try { return JSON.parse(localStorage.getItem(prefsKey(gameId)) ?? '{}'); } catch { return {}; } };
 
 const versionName = (v: string) => ({ heartgold: 'HeartGold', soulsilver: 'SoulSilver' } as Record<string, string>)[v] ?? pretty(v);
+
+const STARTER_IDS: Record<string, number> = {
+  bulbasaur: 1, charmander: 4, squirtle: 7, chikorita: 152, cyndaquil: 155, totodile: 158, treecko: 252, torchic: 255, mudkip: 258,
+  turtwig: 387, chimchar: 390, piplup: 393, snivy: 495, tepig: 498, oshawott: 501, chespin: 650, fennekin: 653, froakie: 656,
+  rowlet: 722, litten: 725, popplio: 728,
+};
+const starterId = (name: string) => STARTER_IDS[name] ?? 0;
 
 /** "gym3" -> "Gym 3", "kahuna2" -> "Grand trial 2", "elite4" -> "League". */
 function stepName(id: string) {
@@ -50,7 +61,10 @@ export function GuideScreen({ game }: { game: Game }) {
   const steps = recs && version ? recs.versions[version] : [];
   const step = steps.find((c) => c.id === prefs.checkpoint) ?? steps[0];
   const starter = prefs.starter && recs?.starters.includes(prefs.starter) ? prefs.starter : null;
-  const team = step && starter ? step.teams[starter] : null;
+  const pick = recs?.picker && prefs.pick && recs.picker.options.includes(prefs.pick) ? prefs.pick : null;
+  const ready = !!starter && (!recs?.picker || !!pick);
+  const team = step && ready ? step.teams[recs?.picker ? `${starter}+${pick}` : starter!] : null;
+
 
   // Keep the chosen step visible in its scrolling row.
   useEffect(() => {
@@ -90,11 +104,25 @@ export function GuideScreen({ game }: { game: Game }) {
           <div className="starter-row">
             {recs.starters.map((s) => (
               <button key={s} className={`starter${s === starter ? ' on' : ''}`} onClick={() => choose({ starter: s })}>
-                <img src={spriteUrl(steps[0]?.teams[s]?.[0]?.pokemonId ?? 0)} alt="" width={56} height={56} />
+                <img src={spriteUrl(starterId(s))} alt="" width={56} height={56} />
                 <span>{pretty(s)}</span>
               </button>
             ))}
           </div>
+
+          {recs.picker && (
+            <>
+              <h3 className="section-label guide-label">{pick ? recs.picker.label : `${recs.picker.label}?`}</h3>
+              <div className="starter-row">
+                {recs.picker.options.map((o) => (
+                  <button key={o} className={`starter${o === pick ? ' on' : ''}`} onClick={() => choose({ pick: o })}>
+                    <img src={spriteUrl(starterId(o))} alt="" width={56} height={56} />
+                    <span>{pretty(o)}</span>
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
 
           <h3 className="section-label guide-label">Where are you?</h3>
           <div className="chips-scroll step-chips">
@@ -114,7 +142,7 @@ export function GuideScreen({ game }: { game: Game }) {
             </section>
           )}
 
-          {!starter && <p className="empty">Pick your starter above to see your recommended team.</p>}
+          {!ready && <p className="empty">Pick your starter{recs.picker ? ` and ${recs.picker.label.replace(/^Your /, '')}` : ''} above to see your recommended team.</p>}
 
           {team && (
             <>
