@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Game } from './games';
-import { loadGameDex, loadNationalDex, pretty, spriteUrl, type DexEntry } from './api';
+import { loadGameDex, loadNationalDex, pretty, searchKey, spriteUrl, type DexEntry } from './api';
 import { GameSwatch } from './GamePicker';
 import { TypePill } from './ui';
 import { openPokemon } from './router';
@@ -40,9 +40,10 @@ export function DexList({ game, onChangeGame, hidden }: { game: Game; onChangeGa
   const list = lists[scope];
   const filtered = useMemo(() => {
     if (!list) return [];
-    const q = query.trim().toLowerCase().replace(/^#/, '');
+    const q = searchKey(query);
     if (!q) return list;
-    return list.filter((p) => pretty(p.name).toLowerCase().includes(q) || String(p.speciesId) === q.replace(/^0+/, ''));
+    if (/^\d+$/.test(q)) return list.filter((p) => String(p.speciesId) === q.replace(/^0+/, ''));
+    return list.filter((p) => searchKey(pretty(p.name)).includes(q) || searchKey(p.name).includes(q));
   }, [list, query]);
 
   return (

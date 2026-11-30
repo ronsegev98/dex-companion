@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { Game } from './games';
-import { artworkUrl, getJSON, pool, pretty, spriteUrl, loadGameDex } from './api';
+import { artworkUrl, getJSON, pool, pretty, spriteUrl, loadGameDex, EXCLUDED_FORMS } from './api';
 import {
   abilitiesInGame, abilityText, encountersInGame, evolutionTree, flavorText, formAvailable, METHOD_LABELS, moveInfo,
   movesInGame, statsInGame, typesInGame, versionLabel, type AbilityRef, type Encounter, type EvoNode, type MoveInfo,
@@ -19,8 +19,6 @@ const store = {
   get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } },
   set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* ignore */ } },
 };
-
-const EXCLUDED_FORMS = /-(gmax|totem|cap|cosplay|starter|rock-star|belle|pop-star|phd|libre|eternamax)/;
 
 export function Detail({ game, speciesId }: { game: Game; speciesId: number }) {
   const [species, setSpecies] = useState<any>(null);
@@ -281,10 +279,11 @@ function MovesTab({ game, pokemon }: { game: Game; pokemon: any }) {
 
 function EvoTab({ game, species, currentId }: { game: Game; species: any; currentId: number }) {
   const [tree, setTree] = useState<EvoNode | null>(null);
-  const [inGame, setInGame] = useState<Set<number> | null>(null);
+  // speciesId -> the form this game uses (e.g. Alolan Raichu in Sun & Moon)
+  const [inGame, setInGame] = useState<Map<number, number> | null>(null);
   useEffect(() => {
     evolutionTree(species.evolution_chain.url, game).then(setTree).catch(() => {});
-    loadGameDex(game).then((d) => setInGame(new Set(d.map((x) => x.speciesId)))).catch(() => {});
+    loadGameDex(game).then((d) => setInGame(new Map(d.map((x) => [x.speciesId, x.pokemonId])))).catch(() => {});
   }, [species, game]);
 
   if (!tree) return <div className="center"><Spinner /></div>;
@@ -293,7 +292,7 @@ function EvoTab({ game, species, currentId }: { game: Game; species: any; curren
   const renderNode = (n: EvoNode): React.ReactNode => (
     <div className="evo-branch" key={n.speciesId}>
       <a className={`evo-mon${n.speciesId === currentId ? ' current' : ''}${inGame && !inGame.has(n.speciesId) ? ' absent' : ''}`} href={`#/p/${n.speciesId}`} onClick={(e) => openPokemon(n.speciesId, e)}>
-        <img src={spriteUrl(n.speciesId)} alt="" width={72} height={72} />
+        <img src={spriteUrl(inGame?.get(n.speciesId) ?? n.speciesId)} alt="" width={72} height={72} />
         <span>{pretty(n.name)}</span>
         {inGame && !inGame.has(n.speciesId) && <small>Not in {game.region} Dex</small>}
       </a>

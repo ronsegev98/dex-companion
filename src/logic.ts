@@ -111,15 +111,36 @@ export async function moveInfo(url: string, game: Game): Promise<MoveInfo> {
 
 export interface EvoNode { speciesId: number; name: string; how: string; children: EvoNode[] }
 
+const REGION_ADJ: Record<string, string> = { alola: 'Alolan', galar: 'Galarian', hisui: 'Hisuian', paldea: 'Paldean' };
+const formSuffix = (form: string) => pretty(form.split('-').slice(1).join('-'));
+const joinOr = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} or ${xs[xs.length - 1]}`);
+const times = (n: number) => `${n} time${n === 1 ? '' : 's'}`;
+
+/** One evolution rule in plain words, e.g. "Lv. 36" or "Use Rage Fist 20 times". */
 function describe(d: any): string {
   const parts: string[] = [];
   const t = d.trigger?.name;
-  if (t === 'level-up') parts.push(d.min_level ? `Lv. ${d.min_level}` : 'Level up');
+  const move = d.used_move ? pretty(d.used_move.name) : 'its signature move';
+  if (t === 'level-up') parts.push(d.min_level ? `Lv. ${d.min_level}` : d.min_steps ? `Walk ${d.min_steps.toLocaleString('en-US')} steps with it following you, then level up` : 'Level up');
+  else if (t === 'in-battle-level-up') parts.push(`Lv. ${d.min_level ?? '?'} (in battle)`);
   else if (t === 'use-item') parts.push(`Use ${pretty(d.item?.name ?? 'item')}`);
   else if (t === 'trade') parts.push('Trade');
   else if (t === 'shed') parts.push('Lv. 20 with a spare slot + Poké Ball');
+  else if (t === 'spin') parts.push('Spin around');
+  else if (t === 'use-move') parts.push(`Use ${move} ${times(d.min_move_count ?? 20)}`);
+  else if (t === 'agile-style-move') parts.push(`Use ${move} in Agile Style ${times(d.min_move_count ?? 20)}`);
+  else if (t === 'strong-style-move') parts.push(`Use ${move} in Strong Style ${times(d.min_move_count ?? 20)}`);
+  else if (t === 'recoil-damage') parts.push(`Lose ${d.min_damage_taken ?? 294}+ HP from recoil`);
+  else if (t === 'take-damage') parts.push(`Lose ${d.min_damage_taken ?? 49}+ HP in battle, then walk under the stone arch`);
+  else if (t === 'three-critical-hits') parts.push('Land 3 critical hits in one battle');
+  else if (t === 'three-defeated-bisharp') parts.push('Defeat 3 Bisharp that lead Pawniard, then level up');
+  else if (t === 'gimmighoul-coins') parts.push('Level up with 999 Gimmighoul Coins');
+  else if (t === 'tower-of-darkness') parts.push('Clear the Tower of Darkness');
+  else if (t === 'tower-of-waters') parts.push('Clear the Tower of Waters');
+  else if (t === 'other') parts.push('Special condition');
   else if (t) parts.push(pretty(t));
-  if (d.held_item) parts.push(`holding ${pretty(d.held_item.name)}`);
+  if (d.held_label) parts.push(`holding ${d.held_label}`);
+  else if (d.held_item) parts.push(`holding ${pretty(d.held_item.name)}`);
   if (d.trade_species) parts.push(`for ${pretty(d.trade_species.name)}`);
   if (d.min_happiness) parts.push('with high friendship');
   if (d.min_affection) parts.push('with high affection');
@@ -127,7 +148,8 @@ function describe(d: any): string {
   if (d.known_move) parts.push(`knowing ${pretty(d.known_move.name)}`);
   if (d.known_move_type) parts.push(`knowing a ${pretty(d.known_move_type.name)} move`);
   if (d.location) parts.push(`${d.near_special_rock ? 'near the special rock at' : 'at'} ${pretty(d.location.name.replace(REGION_PREFIX, ''))}`);
-  if (d.time_of_day) parts.push(d.time_of_day === 'night' ? 'at night' : d.time_of_day === 'day' ? 'during the day' : `at ${d.time_of_day}`);
+  if (d.time_label) parts.push(`(${d.time_label})`);
+  else if (d.time_of_day) parts.push(d.time_of_day === 'night' ? 'at night' : d.time_of_day === 'day' ? 'during the day' : `at ${d.time_of_day}`);
   if (d.gender === 1) parts.push('(female)');
   if (d.gender === 2) parts.push('(male)');
   if (d.party_species) parts.push(`with ${pretty(d.party_species.name)} in party`);
@@ -136,8 +158,57 @@ function describe(d: any): string {
   if (d.relative_physical_stats === -1) parts.push('(Atk < Def)');
   if (d.relative_physical_stats === 0) parts.push('(Atk = Def)');
   if (d.needs_overworld_rain) parts.push('while raining');
+  if (d.needs_multiplayer) parts.push('in a Union Circle');
   if (d.turn_upside_down) parts.push('with the console upside down');
+  if (d.allowed_natures?.length) parts.push('(depends on Nature)');
+  const region = d.required_pokemon_form?.name.match(/-(alola|galar|hisui|paldea)/)?.[1];
+  if (region) parts.push(`(${REGION_ADJ[region]} form)`);
+  if (d.required_pokemon_form?.name.endsWith('-own-tempo')) parts.push('(Own Tempo only)');
+  if (d.form_label) parts.push(`→ ${d.form_label}`);
   return parts.join(' ');
+}
+
+/**
+ * Many rules differ only by gender, time of day or held item (Alcremie has 21).
+ * Merge those so the screen says "Spin around holding any Sweet (day, night or dusk)".
+ */
+function summarize(rules: any[]): string {
+  // Name the resulting form when there are only a few (Lycanroc: Midday / Midnight / Dusk),
+  // but not for Alcremie's 63 cream-and-sweet combinations. Male/female forms need no label.
+  const forms = new Set(rules.map((d) => d.evolved_pokemon_form?.name).filter((n) => n && !/-(male|female)$/.test(n)));
+  const showForm = forms.size > 1 && forms.size <= 4;
+  if (showForm) rules = rules.map((d) => ({ ...d, form_label: d.evolved_pokemon_form ? formSuffix(d.evolved_pokemon_form.name) : '' }));
+  const groups = new Map<string, { d: any; genders: Set<number>; times: Set<string>; items: Set<string> }>();
+  for (const d of rules) {
+    const key = describe({ ...d, gender: null, time_of_day: '', held_item: null });
+    const g = groups.get(key) ?? { d, genders: new Set<number>(), times: new Set<string>(), items: new Set<string>() };
+    if (d.gender) g.genders.add(d.gender);
+    if (d.time_of_day) g.times.add(d.time_of_day);
+    if (d.held_item) g.items.add(d.held_item.name);
+    groups.set(key, g);
+  }
+  const lines = [...groups.values()].map(({ d, genders, times: ts, items }) => {
+    const itemNames = [...items];
+    const lastWords = new Set(itemNames.map((i) => i.split('-').pop()));
+    const heldLabel = itemNames.length > 3 && lastWords.size === 1
+      ? `any ${pretty([...lastWords][0]!)}`
+      : joinOr(itemNames.map(pretty));
+    return describe({
+      ...d,
+      gender: genders.size === 1 ? [...genders][0] : null, // both genders = gender doesn't matter
+      time_of_day: ts.size === 1 ? [...ts][0] : '',
+      time_label: ts.size > 1 ? joinOr([...ts]) : '',
+      held_item: null,
+      held_label: heldLabel,
+    });
+  });
+  const unique = [...new Set(lines.filter(Boolean))];
+  // Same rule, different outcome (Wormadam's cloak, Toxtricity's Nature): say the rule once.
+  if (showForm && unique.length > 1) {
+    const bases = new Set(unique.map((l) => l.replace(/ → .*$/, '')));
+    if (bases.size === 1) return `${[...bases][0]} → ${joinOr(unique.map((l) => l.replace(/^.* → /, '')))}`;
+  }
+  return unique.join(' or ');
 }
 
 // Spin-off branches whose evolution rules shouldn't leak into the main-series timeline.
@@ -152,6 +223,10 @@ const SIDE_BRANCH = new Set([
 function evolutionText(details: any[], game: Game): string | null {
   if (!details?.length) return '';
   const gameIdx = vgIndex(game.versionGroups[0]);
+  // PokéAPI tags Dusk Lycanroc as Sun & Moon, but Own Tempo Rockruff arrived in Ultra Sun & Ultra Moon.
+  details = details.filter(
+    (d) => !(d.required_pokemon_form?.name === 'rockruff-own-tempo' && gameIdx < vgIndex('ultra-sun-ultra-moon')),
+  );
   const own = details.filter((d) => d.version_group && game.versionGroups.includes(d.version_group.name));
   let chosen = own;
   if (!own.length) {
@@ -170,7 +245,7 @@ function evolutionText(details: any[], game: Game): string | null {
       chosen = details.filter((d) => d.is_default).length ? details.filter((d) => d.is_default) : details;
     }
   }
-  return [...new Set(chosen.map(describe).filter(Boolean))].join(' or ');
+  return summarize(chosen);
 }
 
 export async function evolutionTree(chainUrl: string, game: Game): Promise<EvoNode> {

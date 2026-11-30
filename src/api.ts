@@ -51,18 +51,30 @@ export const vgIndex = (vg: string) => {
   return i === -1 ? 999 : i;
 };
 
-const KEEP_HYPHEN = new Set(['ho-oh', 'porygon-z', 'jangmo-o', 'hakamo-o', 'kommo-o', 'wo-chien', 'chien-pao', 'ting-lu', 'chi-yu']);
 const SPECIAL: Record<string, string> = {
   'nidoran-f': 'Nidoran♀', 'nidoran-m': 'Nidoran♂', 'mr-mime': 'Mr. Mime', 'mime-jr': 'Mime Jr.', 'mr-rime': 'Mr. Rime',
   farfetchd: 'Farfetch’d', sirfetchd: 'Sirfetch’d', 'type-null': 'Type: Null', flabebe: 'Flabébé',
+  'ho-oh': 'Ho-Oh', 'porygon-z': 'Porygon-Z', 'jangmo-o': 'Jangmo-o', 'hakamo-o': 'Hakamo-o', 'kommo-o': 'Kommo-o',
+  'wo-chien': 'Wo-Chien', 'chien-pao': 'Chien-Pao', 'ting-lu': 'Ting-Lu', 'chi-yu': 'Chi-Yu',
 };
+
+const SMALL_WORDS = new Set(['of', 'the', 'and', 'in', 'on', 'to']);
 
 /** "route-201" -> "Route 201", with a few Pokémon-name special cases. */
 export function pretty(slug: string): string {
   if (SPECIAL[slug]) return SPECIAL[slug];
-  const words = KEEP_HYPHEN.has(slug) ? [slug] : slug.split('-');
-  return words.map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  return slug
+    .split('-')
+    .map((w, i) => (i > 0 && SMALL_WORDS.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)))
+    .join(' ');
 }
+
+/** For search: "Flabébé", "flabebe" and "Farfetch'd" all compare equal to their plain-letter form. */
+export const searchKey = (s: string) =>
+  s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/♀/g, 'f').replace(/♂/g, 'm').replace(/[^a-z0-9]/g, '');
+
+/** Cosmetic / event / battle-only forms we never show as "the" form of a Pokémon. */
+export const EXCLUDED_FORMS = /-(gmax|totem|cap|cosplay|starter|rock-star|belle|pop-star|phd|libre|eternamax)/;
 
 export const spriteUrl = (pokemonId: number) =>
   `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${pokemonId}.png`;
@@ -109,8 +121,12 @@ function loadTypeIndex(): Promise<TypeIndex> {
 
 function resolveForm(idx: TypeIndex, species: string, speciesId: number, game: Game) {
   if (game.regionalForm) {
-    const regional = idx.names.find((n) => n.startsWith(`${species}-${game.regionalForm}`));
-    if (regional) return idx.byName.get(regional)!;
+    // Lowest id wins, so Tauros gets its default Combat Breed and Darmanitan its Standard Mode.
+    const regional = idx.names
+      .filter((n) => n.startsWith(`${species}-${game.regionalForm}`) && !EXCLUDED_FORMS.test(n))
+      .map((n) => idx.byName.get(n)!)
+      .sort((a, b) => a.id - b.id)[0];
+    if (regional) return regional;
   }
   return (
     idx.byName.get(species) ??
