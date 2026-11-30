@@ -57,6 +57,26 @@ const GAMES = {
   },
   'omega-ruby-alpha-sapphire': { gen: 6, vg: 'omega-ruby-alpha-sapphire', versions: ['omega-ruby', 'alpha-sapphire'] },
   // Alola's fossils are sold, so you can have more than one: not a one-time choice.
+  // Switch games with PokéAPI encounter data.
+  'lets-go': {
+    gen: 7, vg: 'lets-go-pikachu-lets-go-eevee', versions: ['lets-go-pikachu', 'lets-go-eevee'],
+    // Your partner is set by the version and never evolves; the Kanto starters are extra gifts you can all get.
+    versionStarter: { 'lets-go-pikachu': 'pikachu', 'lets-go-eevee': 'eevee' }, partnerNeverEvolves: true,
+    extraStarters: ['bulbasaur', 'charmander', 'squirtle'], maxSpecies: 151, // only the original 151 (+ Meltan) exist
+    // Vermilion's gifts (Squirtle needs the Thunder Badge) are separate gifts, not a pick-one.
+    freeChoiceAreas: ['vermilion-city-area'],
+  },
+  'sword-shield': {
+    gen: 8, vg: 'sword-shield', versions: ['sword', 'shield'], maxSpecies: 898, regional: 'galar',
+    // Badges cap the level of wild Pokémon you can catch (0 badges: Lv. 20, +5 per badge).
+    catchCaps: [20, 25, 30, 35, 40, 45, 50, 55, 100],
+  },
+  // BD/SP has no encounter data in PokéAPI, but it's a faithful Diamond & Pearl remake:
+  // same routes, same gym order, so we reuse D/P's map and encounters with BD/SP's own rules.
+  bdsp: {
+    gen: 8, vg: 'brilliant-diamond-shining-pearl', versions: ['brilliant-diamond', 'shining-pearl'], maxSpecies: 493,
+    checkpointsFrom: 'diamond-pearl', encounterVersion: { 'brilliant-diamond': 'diamond', 'shining-pearl': 'pearl' },
+  },
   'sun-moon': { gen: 7, vg: 'sun-moon', versions: ['sun', 'moon'], regional: 'alola', freeChoiceAreas: ['alola-route-8-fossil-restoration-center'] },
   'ultra-sun-ultra-moon': { gen: 7, vg: 'ultra-sun-ultra-moon', versions: ['ultra-sun', 'ultra-moon'], regional: 'alola', freeChoiceAreas: ['alola-route-8-fossil-restoration-center'] },
 };
@@ -111,7 +131,10 @@ const METHOD_GATE = {
   'ceiling-ambush': null, 'trash-can-ambush': null, 'rustling-bush-ambush': null, 'ground-ambush': null, 'sky-ambush': null,
   gift: null, 'gift-egg': null, static: null, 'berry-trees': null, // SOS calls left out: rare allies aren't a plan
   'old-rod': 'old-rod', 'good-rod': 'good-rod', 'super-rod': 'super-rod', 'super-rod-spots': 'super-rod',
-  surf: 'surf', 'surf-spots': 'surf', 'bubbling-spots': 'surf', 'rock-smash': 'rock-smash', headbutt: 'headbutt', seaweed: 'dive',
+  surf: 'surf', 'surf-spots': 'surf', 'bubbling-spots': 'surf',
+  // Switch overworld encounters (Max Raids and weather-only "special" spawns are left out).
+  overworld: null, 'overworld-flying': null, 'overworld-dirt': null, wanderer: null, pokeflute: null,
+  'overworld-water': 'surf', 'wanderer-water': 'surf', 'rock-smash': 'rock-smash', headbutt: 'headbutt', seaweed: 'dive',
 };
 const METHOD_LABEL = {
   walk: 'grass/cave', 'dark-grass': 'dark grass', 'grass-spots': 'rustling grass', 'cave-spots': 'dust clouds', horde: 'horde',
@@ -196,9 +219,8 @@ async function pickForm(speciesName, regional, fromForm) {
 // ---------- Main ----------
 async function build(gameId) {
   const g = GAMES[gameId];
-  const cp = JSON.parse(fs.readFileSync(path.join(ROOT, `scripts/checkpoints/${gameId}.json`), 'utf8'));
+  const cp = JSON.parse(fs.readFileSync(path.join(ROOT, `scripts/checkpoints/${g.checkpointsFrom ?? gameId}.json`), 'utf8'));
   const unlockAt = Object.fromEntries(Object.entries(cp.unlocks ?? {}).map(([k, v]) => [k, cp.checkpoints.findIndex((c) => c.id === v)]));
-  const starters = new Set(cp.starters);
 
   // Every area's encounters, once.
   const allAreas = cp.checkpoints.flatMap((c) => c.newAreas);
@@ -206,14 +228,19 @@ async function build(gameId) {
 
   const out = { game: gameId, generated: new Date().toISOString().slice(0, 10), starters: cp.starters, versions: {} };
   if (g.picker) out.picker = { label: g.picker.label, options: g.picker.options };
-  // One team "path" per starter (and per picker option): what you chose once stays chosen at every later gym.
-  const paths = cp.starters.flatMap((st) => (g.picker ? g.picker.options.map((o) => ({ key: `${st}+${o}`, starter: st, pick: o })) : [{ key: st, starter: st }]));
+  if (g.versionStarter) out.versionStarter = g.versionStarter;
 
   for (const version of g.versions) {
+    const encVersion = g.encounterVersion?.[version] ?? version;
+    // Let's Go: one partner per version. Everyone else: the usual three starters.
+    const vStarters = g.versionStarter ? [g.versionStarter[version]] : cp.starters;
+    const starters = new Set(vStarters);
+    // One team "path" per starter (and per picker option): what you chose once stays chosen at every later gym.
+    const paths = vStarters.flatMap((st) => (g.picker ? g.picker.options.map((o) => ({ key: `${st}+${o}`, starter: st, pick: o })) : [{ key: st, starter: st }]));
     // speciesName -> earliest sighting { k, area, method, form, choiceGroup }
     const found = new Map();
     // You always have your starter from the very first fight.
-    for (const s of cp.starters) found.set(s, { k: 0, area: 'starter', method: 'gift', form: s });
+    for (const s of vStarters) found.set(s, { k: 0, area: 'starter', method: 'gift', form: s });
     const checkpointsOut = [];
     const items = new Set();
     // Branching evolutions (Eevee, Kirlia, Tyrogue…): once a branch is taken, later gyms keep it.
@@ -227,7 +254,8 @@ async function build(gameId) {
     }));
 
     for (let k = 0; k < cp.checkpoints.length; k++) {
-      const c = cp.checkpoints[k];
+      // Version-exclusive leaders (Bea / Allister): each version sees its own label and types.
+      const c = { ...cp.checkpoints[k], ...(cp.checkpoints[k].byVersion?.[version] ?? {}) };
       (c.items ?? []).forEach((i) => items.add(i));
       // Re-scan every reachable area: newly unlocked methods (Surf, rods) open older areas too.
       for (let a = 0; a <= k; a++) {
@@ -236,7 +264,7 @@ async function build(gameId) {
           const giftsHere = [];
           for (const pe of ad.pokemon_encounters) {
             for (const vd of pe.version_details) {
-              if (vd.version.name !== version) continue;
+              if (vd.version.name !== encVersion) continue;
               const usable = vd.encounter_details.filter((d) => {
                 const m = d.method.name;
                 if (!(m in METHOD_GATE)) return false;
@@ -245,6 +273,7 @@ async function build(gameId) {
                 if (d.condition_values.some((cv) => BAD_CONDITION.test(cv.name))) return false;
                 // A Lv. 65 one-off before a Lv. 26 gym is really a post-game catch.
                 if (d.min_level > c.aceLevel + 10) return false;
+                if (g.catchCaps && d.min_level > g.catchCaps[k]) return false;
                 // One-off legends/statics far above the boss (Lv. 65 Volcarona) are post-game in practice.
                 if (d.method.name === 'static' && d.min_level > c.aceLevel + 3) return false;
                 return true;
@@ -279,17 +308,18 @@ async function build(gameId) {
         if (g.minSpeciesId && sp.id < g.minSpeciesId) continue;
         const family = chain.chain.species.name;
         if (ALL_STARTERS.has(family) && !starters.has(family) && !(g.extraStarters ?? []).includes(family)) continue;
+        const isPartner = f.area === 'starter';
         // Find this species in its chain, then walk forward.
         const findNode = (n) => (n.species.name === baseName ? n : n.evolves_to.map(findNode).find(Boolean));
         let node = findNode(chain.chain);
         let form = f.form; let how = [];
         let familyRoot = chain.chain.species.name;
-        for (let guard = 0; node && guard < 3; guard++) {
+        for (let guard = 0; node && guard < 3 && !(isPartner && g.partnerNeverEvolves); guard++) {
           let next = null;
           const locked = branchLock.get(node.species.name);
           for (const child of node.evolves_to) {
             if (locked && child.species.name !== locked) continue;
-            if (idFromUrl(child.species.url) > ({ 4: 493, 5: 649, 6: 721, 7: 807 })[g.gen]) continue;
+            if (idFromUrl(child.species.url) > (g.maxSpecies ?? { 4: 493, 5: 649, 6: 721, 7: 807, 8: 898 }[g.gen])) continue;
             const via = rulesFor(child.evolution_details, g.vg).map((r) => canEvolve(r, k, cap, items, g.gen)).find(Boolean);
             if (via) { next = { child, via }; break; }
           }
@@ -302,7 +332,7 @@ async function build(gameId) {
         const p = await get(`pokemon/${form}`);
         const { types, bst } = formStats(p, g.gen);
         candidates.push({
-          family: familyRoot, base: baseName, speciesId: idFromUrl(node.species.url), species: node.species.name,
+          family: familyRoot, base: baseName, isPartner, speciesId: idFromUrl(node.species.url), species: node.species.name,
           pokemonId: p.id, types, bst, how, catchAt: f.area, method: f.method, choiceGroup: f.choiceGroup,
         });
       }
@@ -324,9 +354,9 @@ async function build(gameId) {
       const teamsByStarter = {};
       for (const { key, starter, pick } of paths) {
         const lock = choiceLock.get(key);
-        const pool_ = candidates.filter((m) => (!starters.has(m.family) || m.family === starter)
+        const pool_ = candidates.filter((m) => (!starters.has(m.family) || m.family === starter || g.versionStarter)
           && !(m.choiceGroup && lock.has(m.choiceGroup) && lock.get(m.choiceGroup) !== m.base));
-        const mine = pool_.find((m) => m.family === starter);
+        const mine = pool_.find((m) => m.isPartner && m.base === starter);
         const team = mine ? [mine] : [];
         // The second starter you picked (X & Y's Kanto starter) is on your team too, once you have it.
         const second = pick && pool_.find((m) => m.base === pick);
@@ -358,7 +388,7 @@ async function build(gameId) {
           if (sc.weakTo.length && opp.length <= 3) why.push(`Careful: weak to ${sc.weakTo.map(pretty).join('/')}`);
           return {
             speciesId: m.speciesId, pokemonId: m.pokemonId, name: m.species, types: m.types, bst: m.bst,
-            catch: m.family === starter && starters.has(m.family) ? 'Your starter'
+            catch: m.isPartner ? (g.versionStarter ? 'Your partner' : 'Your starter')
               : `${pretty(m.base)}: ${pretty(m.catchAt.replace(/-area$/, ''))} (${METHOD_LABEL[m.method] ?? pretty(m.method)})${m.choiceGroup && !(g.picker && m.choiceGroup === g.picker.group) && !(g.fixedChoice && m.choiceGroup === g.fixedChoice.group) ? ' — one-time choice' : ''}`,
             evolve: m.how,
             why,
@@ -377,5 +407,5 @@ async function build(gameId) {
 }
 
 const wanted = process.argv.slice(2);
-const games = (wanted.length ? wanted : Object.keys(GAMES)).filter((g) => fs.existsSync(path.join(ROOT, `scripts/checkpoints/${g}.json`)));
+const games = (wanted.length ? wanted : Object.keys(GAMES)).filter((g) => fs.existsSync(path.join(ROOT, `scripts/checkpoints/${GAMES[g].checkpointsFrom ?? g}.json`)));
 for (const g of games) { console.log(g); await build(g); }

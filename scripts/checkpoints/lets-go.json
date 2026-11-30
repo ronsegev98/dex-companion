@@ -1,0 +1,213 @@
+{
+  "game": "lets-go",
+  "starters": [
+    "pikachu",
+    "eevee"
+  ],
+  "unlocks": {
+    "surf": "gym6"
+  },
+  "checkpoints": [
+    {
+      "id": "gym1",
+      "label": "Brock",
+      "place": "Pewter City",
+      "opponents": [
+        "rock",
+        "ground"
+      ],
+      "aceLevel": 12,
+      "newAreas": [
+        "pallet-town-area",
+        "kanto-route-1-area",
+        "kanto-route-22-area",
+        "kanto-route-2-south-towards-viridian-city",
+        "viridian-forest-area",
+        "kanto-route-2-north-towards-pewter-city"
+      ],
+      "items": []
+    },
+    {
+      "id": "gym2",
+      "label": "Misty",
+      "place": "Cerulean City",
+      "opponents": [
+        "water",
+        "psychic"
+      ],
+      "aceLevel": 19,
+      "newAreas": [
+        "kanto-route-3-area",
+        "mt-moon-1f",
+        "mt-moon-b1f",
+        "mt-moon-b2f",
+        "kanto-route-4-area",
+        "cerulean-city-area",
+        "kanto-route-24-area",
+        "kanto-route-25-area"
+      ],
+      "items": [
+        "moon-stone"
+      ]
+    },
+    {
+      "id": "gym3",
+      "label": "Lt. Surge",
+      "place": "Vermilion City",
+      "opponents": [
+        "electric",
+        "steel"
+      ],
+      "aceLevel": 26,
+      "newAreas": [
+        "kanto-route-5-area",
+        "kanto-route-6-area",
+        "kanto-route-11-area",
+        "digletts-cave-area"
+      ],
+      "items": []
+    },
+    {
+      "id": "gym4",
+      "label": "Erika",
+      "place": "Celadon City",
+      "opponents": [
+        "grass",
+        "poison"
+      ],
+      "aceLevel": 34,
+      "newAreas": [
+        "kanto-route-9-area",
+        "kanto-route-10-area",
+        "rock-tunnel-1f",
+        "rock-tunnel-b1f",
+        "lavender-town-area",
+        "kanto-route-8-area",
+        "kanto-route-7-area",
+        "celadon-city-area",
+        "vermilion-city-area"
+      ],
+      "items": [
+        "fire-stone",
+        "water-stone",
+        "thunder-stone",
+        "leaf-stone",
+        "ice-stone"
+      ]
+    },
+    {
+      "id": "gym5",
+      "label": "Koga",
+      "place": "Fuchsia City",
+      "opponents": [
+        "poison",
+        "flying",
+        "bug"
+      ],
+      "aceLevel": 44,
+      "newAreas": [
+        "pokemon-tower-3f",
+        "pokemon-tower-4f",
+        "pokemon-tower-5f",
+        "pokemon-tower-6f",
+        "kanto-route-12-area",
+        "kanto-route-13-area",
+        "kanto-route-14-area",
+        "kanto-route-15-area",
+        "kanto-route-16-area",
+        "kanto-route-17-area",
+        "kanto-route-18-area",
+        "fuchsia-city-area"
+      ],
+      "items": []
+    },
+    {
+      "id": "gym6",
+      "label": "Sabrina",
+      "place": "Saffron City",
+      "opponents": [
+        "psychic",
+        "fairy",
+        "water",
+        "ice"
+      ],
+      "aceLevel": 44,
+      "newAreas": [
+        "saffron-city-area",
+        "saffron-city-silph-co",
+        "saffron-city-fighting-dojo",
+        "kanto-power-plant-area"
+      ],
+      "items": []
+    },
+    {
+      "id": "gym7",
+      "label": "Blaine",
+      "place": "Cinnabar Island",
+      "opponents": [
+        "fire"
+      ],
+      "aceLevel": 48,
+      "newAreas": [
+        "kanto-sea-route-21-area",
+        "kanto-sea-route-19-area",
+        "kanto-sea-route-20-area",
+        "seafoam-islands-1f",
+        "seafoam-islands-b1f",
+        "seafoam-islands-b2f",
+        "seafoam-islands-b3f",
+        "seafoam-islands-b4f",
+        "cinnabar-island-area",
+        "cinnabar-island-cinnabar-lab",
+        "pokemon-mansion-1f",
+        "pokemon-mansion-2f",
+        "pokemon-mansion-3f",
+        "pokemon-mansion-b1f"
+      ],
+      "items": []
+    },
+    {
+      "id": "gym8",
+      "label": "Giovanni",
+      "place": "Viridian City",
+      "opponents": [
+        "ground",
+        "poison",
+        "rock"
+      ],
+      "aceLevel": 50,
+      "newAreas": [],
+      "items": []
+    },
+    {
+      "id": "elite4",
+      "label": "Elite Four & Trace",
+      "place": "Indigo Plateau",
+      "opponents": [
+        "water",
+        "ice",
+        "psychic",
+        "rock",
+        "ground",
+        "fighting",
+        "poison",
+        "ghost",
+        "flying",
+        "dragon",
+        "fire",
+        "normal",
+        "grass",
+        "electric"
+      ],
+      "aceLevel": 57,
+      "newAreas": [
+        "kanto-route-23-area",
+        "kanto-victory-road-1-1f",
+        "kanto-victory-road-1-2f",
+        "kanto-victory-road-1-3f",
+        "indigo-plateau-area"
+      ],
+      "items": []
+    }
+  ]
+}

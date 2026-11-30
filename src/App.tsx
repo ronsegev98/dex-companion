@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { gameById, type Game } from './games';
+import { GUIDE_GAMES, gameById, type Game } from './games';
 import { GamePicker } from './GamePicker';
 import { DexList } from './DexList';
 import { Detail } from './Detail';
@@ -36,7 +36,7 @@ export default function App() {
   const [game, setGame] = useState<Game | null>(() => gameById(readStored(GAME_KEY)));
   const [pickerOpen, setPickerOpen] = useState(false);
   const { speciesId, teamId, tab } = useHashRoute();
-  const hasGuide = game?.console === 'DS' || game?.console === '3DS';
+  const hasGuide = !!game && GUIDE_GAMES.has(game.id);
 
   const choose = (g: Game) => {
     setGame(g);
@@ -58,7 +58,7 @@ export default function App() {
       <DexList game={game} onChangeGame={() => setPickerOpen(true)} hidden={speciesId !== null || tab !== 'dex'} />
       {speciesId !== null && <Detail key={`${game.id}-${speciesId}`} game={game} speciesId={speciesId} />}
       {speciesId === null && tab === 'teams' && (teamId ? <TeamScreen key={teamId} game={game} teamId={teamId} /> : <TeamsScreen game={game} />)}
-      {speciesId === null && tab === 'guide' && (hasGuide ? <GuideScreen game={game} /> : <p className="empty screen">The Guide covers DS and 3DS games.</p>)}
+      {speciesId === null && tab === 'guide' && (hasGuide ? <GuideScreen game={game} /> : <p className="empty screen">There's no Guide for {game.name}: it has no gym-by-gym route data.</p>)}
       {speciesId === null && <TabBar active={tab} showGuide={hasGuide} />}
       {pickerOpen && (
         <div className="sheet-backdrop" onClick={() => setPickerOpen(false)}>

@@ -23,6 +23,7 @@ checkpoint *and all earlier ones* is reachable at that point.
       "opponents": ["rock"],                 // types of their team (Elite Four: all four members' types)
       "aceLevel": 14,                        // level of their strongest Pokémon
       "newAreas": ["sinnoh-route-201-area", "lake-verity-before-galactic-intervention"],  // PokéAPI location-area names, exact
+      // Optional: "byVersion": { "shield": { "label": "Allister", "opponents": ["ghost"] } } for version-exclusive leaders.
       "items": ["fire-stone"]                // evolution items you can get by this point (stones, held evo items). Cumulative is handled by the script, list each only once.
     }
   ]

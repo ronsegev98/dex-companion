@@ -112,6 +112,12 @@ export const GAMES: Game[] = [
 
 export const CONSOLES: Console[] = ['DS', '3DS', 'Switch'];
 
+/** Games that have a Guide (recommended teams in public/recs). The rest have no location data or no gyms. */
+export const GUIDE_GAMES = new Set([
+  'diamond-pearl', 'platinum', 'heartgold-soulsilver', 'black-white', 'black-2-white-2', 'x-y',
+  'omega-ruby-alpha-sapphire', 'sun-moon', 'ultra-sun-ultra-moon', 'lets-go', 'sword-shield', 'bdsp',
+]);
+
 export const gameById = (id: string | null) => GAMES.find((g) => g.id === id) ?? null;
 
 // Chronological order of PokéAPI version groups, used to work out which

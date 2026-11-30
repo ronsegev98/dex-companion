@@ -1,0 +1,377 @@
+{
+  "game": "sword-shield",
+  "starters": [
+    "grookey",
+    "scorbunny",
+    "sobble"
+  ],
+  "unlocks": {
+    "old-rod": "gym1",
+    "good-rod": "gym1",
+    "super-rod": "gym1",
+    "surf": "gym7"
+  },
+  "checkpoints": [
+    {
+      "id": "gym1",
+      "label": "Milo",
+      "place": "Turffield",
+      "opponents": [
+        "grass"
+      ],
+      "aceLevel": 20,
+      "newAreas": [
+        "postwick-area",
+        "galar-route-1-area",
+        "galar-route-2-main",
+        "galar-route-2-lakeside",
+        "axews-eye-area",
+        "axews-eye-max-den-a",
+        "dappled-grove-area",
+        "dappled-grove-max-den-a",
+        "dappled-grove-max-den-b",
+        "dappled-grove-max-den-c",
+        "dappled-grove-max-den-d",
+        "dappled-grove-max-den-e",
+        "east-lake-axewell-area",
+        "east-lake-axewell-max-den-a",
+        "east-lake-axewell-max-den-b",
+        "east-lake-axewell-max-den-c",
+        "east-lake-axewell-max-den-d",
+        "east-lake-axewell-max-den-e",
+        "giants-seat-area",
+        "giants-seat-max-den-a",
+        "giants-seat-max-den-b",
+        "giants-seat-max-den-c",
+        "giants-seat-max-den-d",
+        "giants-seat-max-den-e",
+        "north-lake-miloch-area",
+        "north-lake-miloch-max-den-a",
+        "north-lake-miloch-max-den-b",
+        "north-lake-miloch-max-den-c",
+        "north-lake-miloch-max-den-d",
+        "north-lake-miloch-max-den-e",
+        "north-lake-miloch-max-den-f",
+        "rolling-fields-main",
+        "rolling-fields-area-2",
+        "rolling-fields-max-den-a",
+        "rolling-fields-max-den-b",
+        "rolling-fields-max-den-c",
+        "rolling-fields-max-den-d",
+        "rolling-fields-max-den-e",
+        "rolling-fields-max-den-f",
+        "rolling-fields-max-den-g",
+        "rolling-fields-max-den-h",
+        "rolling-fields-max-den-i",
+        "south-lake-miloch-main",
+        "south-lake-miloch-area-2",
+        "south-lake-miloch-max-den-a",
+        "south-lake-miloch-max-den-b",
+        "south-lake-miloch-max-den-c",
+        "south-lake-miloch-max-den-d",
+        "south-lake-miloch-max-den-e",
+        "watchtower-ruins-area",
+        "watchtower-ruins-max-den-a",
+        "watchtower-ruins-max-den-c",
+        "west-lake-axewell-area",
+        "west-lake-axewell-max-den-a",
+        "west-lake-axewell-max-den-b",
+        "west-lake-axewell-max-den-c",
+        "west-lake-axewell-max-den-d",
+        "west-lake-axewell-max-den-e",
+        "west-lake-axewell-max-den-f",
+        "galar-wild-area-max-dens-area",
+        "motostoke-main",
+        "motostoke-pokemon-center",
+        "galar-route-3-east",
+        "galar-route-3-west",
+        "galar-mine-area",
+        "galar-route-4-area",
+        "turffield-area",
+        "turffield-gym"
+      ],
+      "items": [
+        "leaf-stone",
+        "thunder-stone"
+      ]
+    },
+    {
+      "id": "gym2",
+      "label": "Nessa",
+      "place": "Hulbury",
+      "opponents": [
+        "water",
+        "rock"
+      ],
+      "aceLevel": 24,
+      "newAreas": [
+        "galar-route-5-area",
+        "hulbury-area"
+      ],
+      "items": []
+    },
+    {
+      "id": "gym3",
+      "label": "Kabu",
+      "place": "Motostoke",
+      "opponents": [
+        "fire",
+        "bug"
+      ],
+      "aceLevel": 27,
+      "newAreas": [
+        "galar-mine-no-2-area",
+        "motostoke-outskirts-area",
+        "motostoke-gym"
+      ],
+      "items": []
+    },
+    {
+      "id": "gym4",
+      "label": "Bea (Sword) / Allister (Shield)",
+      "place": "Stow-on-Side",
+      "opponents": [
+        "fighting",
+        "dark",
+        "ghost",
+        "ground",
+        "fairy",
+        "poison"
+      ],
+      "aceLevel": 36,
+      "newAreas": [
+        "bridge-field-area",
+        "bridge-field-max-den-a",
+        "bridge-field-max-den-b",
+        "bridge-field-max-den-c",
+        "bridge-field-max-den-d",
+        "bridge-field-max-den-e",
+        "bridge-field-max-den-f",
+        "bridge-field-max-den-g",
+        "bridge-field-max-den-h",
+        "bridge-field-max-den-i",
+        "dusty-bowl-area",
+        "dusty-bowl-max-den-a",
+        "dusty-bowl-max-den-b",
+        "dusty-bowl-max-den-c",
+        "dusty-bowl-max-den-d",
+        "dusty-bowl-max-den-e",
+        "dusty-bowl-max-den-f",
+        "dusty-bowl-max-den-g",
+        "dusty-bowl-max-den-h",
+        "dusty-bowl-max-den-i",
+        "giants-mirror-main",
+        "giants-mirror-area-2",
+        "giants-mirror-max-den-a",
+        "giants-mirror-max-den-b",
+        "giants-mirror-max-den-c",
+        "giants-mirror-max-den-d",
+        "giants-mirror-max-den-e",
+        "hammerlocke-hills-area",
+        "hammerlocke-hills-max-den-a",
+        "hammerlocke-hills-max-den-b",
+        "hammerlocke-hills-max-den-c",
+        "hammerlocke-hills-max-den-d",
+        "hammerlocke-hills-max-den-e",
+        "hammerlocke-hills-max-den-f",
+        "hammerlocke-hills-max-den-g",
+        "motostoke-riverbank-area",
+        "motostoke-riverbank-max-den-a",
+        "motostoke-riverbank-max-den-b",
+        "motostoke-riverbank-max-den-c",
+        "motostoke-riverbank-max-den-d",
+        "stony-wilderness-main",
+        "stony-wilderness-area-2",
+        "stony-wilderness-area-3",
+        "stony-wilderness-max-den-a",
+        "stony-wilderness-max-den-b",
+        "stony-wilderness-max-den-c",
+        "stony-wilderness-max-den-d",
+        "stony-wilderness-max-den-e",
+        "stony-wilderness-max-den-f",
+        "stony-wilderness-max-den-g",
+        "stony-wilderness-max-den-h",
+        "stony-wilderness-max-den-i",
+        "stony-wilderness-max-den-j",
+        "stony-wilderness-max-den-k",
+        "stony-wilderness-max-den-l",
+        "giants-cap-main",
+        "giants-cap-area-2",
+        "giants-cap-area-3",
+        "giants-cap-max-den-a",
+        "giants-cap-max-den-b",
+        "giants-cap-max-den-c",
+        "giants-cap-max-den-d",
+        "giants-cap-max-den-e",
+        "hammerlocke-area",
+        "galar-route-6-area",
+        "stow-on-side-area"
+      ],
+      "items": [
+        "fire-stone",
+        "water-stone",
+        "moon-stone",
+        "sun-stone",
+        "dawn-stone",
+        "dusk-stone",
+        "razor-claw",
+        "metal-coat",
+        "cracked-pot",
+        "sweet-apple",
+        "tart-apple"
+      ],
+      "byVersion": {
+        "sword": {
+          "label": "Bea",
+          "opponents": [
+            "fighting",
+            "dark",
+            "ice"
+          ]
+        },
+        "shield": {
+          "label": "Allister",
+          "opponents": [
+            "ghost",
+            "ground",
+            "fairy",
+            "poison"
+          ]
+        }
+      }
+    },
+    {
+      "id": "gym5",
+      "label": "Opal",
+      "place": "Ballonlea",
+      "opponents": [
+        "fairy",
+        "poison",
+        "steel",
+        "flying"
+      ],
+      "aceLevel": 38,
+      "newAreas": [
+        "glimwood-tangle-area",
+        "ballonlea-gym"
+      ],
+      "items": []
+    },
+    {
+      "id": "gym6",
+      "label": "Gordie (Sword) / Melony (Shield)",
+      "place": "Circhester",
+      "opponents": [
+        "rock",
+        "water",
+        "bug",
+        "fire",
+        "ice"
+      ],
+      "aceLevel": 42,
+      "newAreas": [
+        "galar-route-7-area",
+        "galar-route-8-main",
+        "galar-route-8-steamdrift-way",
+        "circhester-area"
+      ],
+      "items": [
+        "shiny-stone",
+        "kings-rock"
+      ],
+      "byVersion": {
+        "sword": {
+          "label": "Gordie",
+          "opponents": [
+            "rock",
+            "water",
+            "bug",
+            "fire"
+          ]
+        },
+        "shield": {
+          "label": "Melony",
+          "opponents": [
+            "ice",
+            "bug",
+            "water"
+          ]
+        }
+      }
+    },
+    {
+      "id": "gym7",
+      "label": "Piers",
+      "place": "Spikemuth",
+      "opponents": [
+        "dark",
+        "fighting",
+        "psychic",
+        "poison",
+        "normal"
+      ],
+      "aceLevel": 46,
+      "newAreas": [
+        "galar-route-9-main",
+        "galar-route-9-circhester-bay",
+        "galar-route-9-outer-spikemuth",
+        "spikemuth-area",
+        "galar-route-2-lake",
+        "lake-of-outrage-area",
+        "lake-of-outrage-max-den-a",
+        "lake-of-outrage-max-den-b",
+        "lake-of-outrage-max-den-c",
+        "lake-of-outrage-max-den-d"
+      ],
+      "items": [
+        "ice-stone",
+        "protector"
+      ]
+    },
+    {
+      "id": "gym8",
+      "label": "Raihan",
+      "place": "Hammerlocke",
+      "opponents": [
+        "rock",
+        "ground",
+        "dragon",
+        "steel"
+      ],
+      "aceLevel": 48,
+      "newAreas": [],
+      "items": []
+    },
+    {
+      "id": "elite4",
+      "label": "Champion Cup & Leon",
+      "place": "Wyndon",
+      "opponents": [
+        "normal",
+        "fire",
+        "water",
+        "grass",
+        "electric",
+        "fighting",
+        "poison",
+        "ground",
+        "flying",
+        "psychic",
+        "bug",
+        "rock",
+        "ghost",
+        "dragon",
+        "dark",
+        "steel",
+        "fairy"
+      ],
+      "aceLevel": 65,
+      "newAreas": [
+        "galar-route-10-main",
+        "galar-route-10-near-station",
+        "wyndon-area"
+      ],
+      "items": []
+    }
+  ]
+}

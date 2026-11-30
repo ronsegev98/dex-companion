@@ -15,18 +15,21 @@ interface Recs {
   game: string; starters: string[]; versions: Record<string, Checkpoint[]>;
   /** A second one-time pick, e.g. X & Y's Kanto starter. Teams are keyed "<starter>+<pick>". */
   picker?: { label: string; options: string[] };
+  /** Let's Go: your partner is decided by the version, so there's no starter question. */
+  versionStarter?: Record<string, string>;
 }
 
 interface Prefs { version?: string; starter?: string; pick?: string; checkpoint?: string }
 const prefsKey = (gameId: string) => `dex.guide.${gameId}`;
 const readPrefs = (gameId: string): Prefs => { try { return JSON.parse(localStorage.getItem(prefsKey(gameId)) ?? '{}'); } catch { return {}; } };
 
-const versionName = (v: string) => ({ heartgold: 'HeartGold', soulsilver: 'SoulSilver' } as Record<string, string>)[v] ?? pretty(v);
+const versionName = (v: string) =>
+  ({ heartgold: 'HeartGold', soulsilver: 'SoulSilver', 'lets-go-pikachu': "Let's Go, Pikachu!", 'lets-go-eevee': "Let's Go, Eevee!" } as Record<string, string>)[v] ?? pretty(v);
 
 const STARTER_IDS: Record<string, number> = {
   bulbasaur: 1, charmander: 4, squirtle: 7, chikorita: 152, cyndaquil: 155, totodile: 158, treecko: 252, torchic: 255, mudkip: 258,
   turtwig: 387, chimchar: 390, piplup: 393, snivy: 495, tepig: 498, oshawott: 501, chespin: 650, fennekin: 653, froakie: 656,
-  rowlet: 722, litten: 725, popplio: 728,
+  rowlet: 722, litten: 725, popplio: 728, pikachu: 25, eevee: 133, grookey: 810, scorbunny: 813, sobble: 816,
 };
 const starterId = (name: string) => STARTER_IDS[name] ?? 0;
 
@@ -60,7 +63,8 @@ export function GuideScreen({ game }: { game: Game }) {
   const version = recs && (prefs.version && recs.versions[prefs.version] ? prefs.version : Object.keys(recs.versions)[0]);
   const steps = recs && version ? recs.versions[version] : [];
   const step = steps.find((c) => c.id === prefs.checkpoint) ?? steps[0];
-  const starter = prefs.starter && recs?.starters.includes(prefs.starter) ? prefs.starter : null;
+  const starter = recs?.versionStarter && version ? recs.versionStarter[version]
+    : prefs.starter && recs?.starters.includes(prefs.starter) ? prefs.starter : null;
   const pick = recs?.picker && prefs.pick && recs.picker.options.includes(prefs.pick) ? prefs.pick : null;
   const ready = !!starter && (!recs?.picker || !!pick);
   const team = step && ready ? step.teams[recs?.picker ? `${starter}+${pick}` : starter!] : null;
@@ -100,15 +104,15 @@ export function GuideScreen({ game }: { game: Game }) {
             </div>
           )}
 
-          <h3 className="section-label guide-label">{starter ? 'Your starter' : 'Which starter did you pick?'}</h3>
-          <div className="starter-row">
+          {!recs.versionStarter && <h3 className="section-label guide-label">{starter ? 'Your starter' : 'Which starter did you pick?'}</h3>}
+          {!recs.versionStarter && <div className="starter-row">
             {recs.starters.map((s) => (
               <button key={s} className={`starter${s === starter ? ' on' : ''}`} onClick={() => choose({ starter: s })}>
                 <img src={spriteUrl(starterId(s))} alt="" width={56} height={56} />
                 <span>{pretty(s)}</span>
               </button>
             ))}
-          </div>
+          </div>}
 
           {recs.picker && (
             <>
