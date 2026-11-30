@@ -107,6 +107,30 @@ export async function moveInfo(url: string, game: Game): Promise<MoveInfo> {
   return { name: en ?? pretty(m.name), type, category: m.damage_class?.name ?? 'status', power, accuracy, pp };
 }
 
+/** "TM24", "HM03" or "TR08": the disc that teaches this move in this game (null if none). */
+export async function machineLabel(moveUrl: string, game: Game): Promise<string | null> {
+  const m = await getJSON(moveUrl);
+  // Main game first, then its DLC (e.g. TMs added in The Indigo Disk).
+  for (const vg of game.versionGroups) {
+    const entry = m.machines?.find((x: any) => x.version_group.name === vg);
+    if (entry) {
+      const machine = await getJSON(entry.machine.url);
+      const [, kind, num] = machine.item.name.match(/^([a-z]+)(\d+)$/) ?? [];
+      return kind ? `${kind.toUpperCase()}${String(Number(num)).padStart(2, '0')}` : pretty(machine.item.name);
+    }
+  }
+  return null;
+}
+
+const MACHINE_ORDER = ['TM', 'HM', 'TR'];
+/** Sort key so lists read TM01…TM100, then HMs, then TRs, then anything without a number. */
+export function machineSortKey(label: string | null | undefined): number {
+  const m = label?.match(/^([A-Z]+)(\d+)$/);
+  if (!m) return 1e9;
+  const kind = MACHINE_ORDER.indexOf(m[1]);
+  return (kind === -1 ? 9 : kind) * 1e4 + Number(m[2]);
+}
+
 // ---------- Evolution ----------
 
 export interface EvoNode { speciesId: number; name: string; how: string; children: EvoNode[] }

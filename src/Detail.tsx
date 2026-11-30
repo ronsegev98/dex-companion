@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { Game } from './games';
 import { artworkUrl, getJSON, pool, pretty, spriteUrl, loadGameDex, EXCLUDED_FORMS } from './api';
 import {
-  abilitiesInGame, abilityText, encountersInGame, evolutionTree, flavorText, formAvailable, METHOD_LABELS, moveInfo,
+  abilitiesInGame, abilityText, encountersInGame, evolutionTree, flavorText, formAvailable, machineLabel, machineSortKey, METHOD_LABELS, moveInfo,
   movesInGame, statsInGame, typesInGame, versionLabel, type AbilityRef, type Encounter, type EvoNode, type MoveInfo,
   type MoveMethod,
 } from './logic';
@@ -229,14 +229,27 @@ function MovesTab({ game, pokemon }: { game: Game; pokemon: any }) {
   const saved = store.get('dex.moveMethod') as MoveMethod | null;
   const [method, setMethod] = useState<MoveMethod>(saved && methods.includes(saved) ? saved : methods[0] ?? 'level-up');
   const [info, setInfo] = useState<Record<string, MoveInfo>>({});
-  const shown = all.filter((m) => m.method === method);
+  const [tms, setTms] = useState<Record<string, string | null>>({}); // move name -> "TM24"
+  const isTM = method === 'machine';
+  const inMethod = all.filter((m) => m.method === method);
+  // TMs read in disc order (TM01, TM02…) like the in-game bag, once their numbers have loaded.
+  const shown = isTM
+    ? [...inMethod].sort((a, b) => machineSortKey(tms[a.name]) - machineSortKey(tms[b.name]) || a.name.localeCompare(b.name))
+    : inMethod;
 
   useEffect(() => {
     let alive = true;
-    pool(shown.filter((m) => !info[m.name]), 8, async (m) => {
+    pool(inMethod.filter((m) => !info[m.name]), 8, async (m) => {
       const i = await moveInfo(m.url, game);
       if (alive) setInfo((s) => ({ ...s, [m.name]: i }));
     }).catch(() => {});
+    if (isTM) {
+      // Collect all numbers, then update once, so the list doesn't reshuffle row by row.
+      const missing = inMethod.filter((m) => !(m.name in tms));
+      pool(missing, 8, async (m) => [m.name, await machineLabel(m.url, game).catch(() => null)] as const)
+        .then((pairs) => { if (alive && pairs.length) setTms((s) => ({ ...s, ...Object.fromEntries(pairs) })); })
+        .catch(() => {});
+    }
     return () => { alive = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [method, pokemon, game]);
@@ -252,13 +265,13 @@ function MovesTab({ game, pokemon }: { game: Game; pokemon: any }) {
           </button>
         ))}
       </div>
-      <section className="card flush">
-        <div className="move-head"><span>{method === 'level-up' ? 'Lv' : ''}</span><span>Move</span><span>Pow</span><span>Acc</span></div>
+      <section className={`card flush${isTM ? ' tm' : ''}`}>
+        <div className="move-head"><span>{method === 'level-up' ? 'Lv' : isTM ? 'TM' : ''}</span><span>Move</span><span>Pow</span><span>Acc</span></div>
         {shown.map((m) => {
           const i = info[m.name];
           return (
             <div key={m.name} className="move-row">
-              <span className="move-lv">{method === 'level-up' ? (m.level || 'Evo') : ''}</span>
+              <span className="move-lv">{method === 'level-up' ? (m.level || 'Evo') : isTM ? (tms[m.name] ?? '') : ''}</span>
               <span className="move-main">
                 <span className="move-name">{i?.name ?? pretty(m.name)}</span>
                 <span className="move-meta">
