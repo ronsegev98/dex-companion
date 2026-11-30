@@ -5,6 +5,7 @@ import { DexList } from './DexList';
 import { Detail } from './Detail';
 import { TeamScreen, TeamsScreen } from './Teams';
 import { GuideScreen } from './Guide';
+import { AreasScreen } from './Areas';
 import { TabBar } from './TabBar';
 import { currentTab } from './router';
 
@@ -59,6 +60,8 @@ export default function App() {
       {speciesId !== null && <Detail key={`${game.id}-${speciesId}`} game={game} speciesId={speciesId} />}
       {speciesId === null && tab === 'teams' && (teamId ? <TeamScreen key={teamId} game={game} teamId={teamId} /> : <TeamsScreen game={game} />)}
       {speciesId === null && tab === 'guide' && (hasGuide ? <GuideScreen game={game} /> : <p className="empty screen">There's no Guide for {game.name}: it has no gym-by-gym route data.</p>)}
+      {/* Areas also stays mounted while a Pokémon page is open from it, so opened areas and scroll survive Back. */}
+      {tab === 'areas' && (hasGuide ? <AreasScreen game={game} hidden={speciesId !== null} /> : speciesId === null && <p className="empty screen">There's no Areas list for {game.name}: PokéAPI has no location data for it.</p>)}
       {speciesId === null && <TabBar active={tab} showGuide={hasGuide} />}
       {pickerOpen && (
         <div className="sheet-backdrop" onClick={() => setPickerOpen(false)}>

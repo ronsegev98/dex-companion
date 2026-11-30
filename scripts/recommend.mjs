@@ -17,7 +17,7 @@ const CACHE = path.join(ROOT, 'scripts/.cache');
 fs.mkdirSync(CACHE, { recursive: true });
 
 // ---------- PokéAPI with a disk cache ----------
-async function get(p) {
+export async function get(p) {
   const url = p.startsWith('http') ? p : 'https://pokeapi.co/api/v2/' + p;
   const f = path.join(CACHE, crypto.createHash('md5').update(url).digest('hex') + '.json');
   if (fs.existsSync(f)) return JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -29,16 +29,16 @@ async function get(p) {
   }
   throw new Error('failed ' + url);
 }
-async function pool(items, n, fn) {
+export async function pool(items, n, fn) {
   const out = []; let i = 0;
   await Promise.all(Array.from({ length: n }, async () => { while (i < items.length) { const k = i++; out[k] = await fn(items[k]); } }));
   return out;
 }
-const idFromUrl = (u) => Number(u.split('/').filter(Boolean).pop());
-const pretty = (s) => s.split('-').map((w, i) => (i && ['of', 'the', 'and'].includes(w) ? w : w[0].toUpperCase() + w.slice(1))).join(' ');
+export const idFromUrl = (u) => Number(u.split('/').filter(Boolean).pop());
+export const pretty = (s) => s.split('-').filter(Boolean).map((w, i) => (i && ['of', 'the', 'and'].includes(w) ? w : w[0].toUpperCase() + w.slice(1))).join(' ');
 
 // ---------- Games (mirrors src/games.ts) ----------
-const GAMES = {
+export const GAMES = {
   'diamond-pearl': { gen: 4, vg: 'diamond-pearl', versions: ['diamond', 'pearl'] },
   platinum: { gen: 4, vg: 'platinum', versions: ['platinum'] },
   'heartgold-soulsilver': { gen: 4, vg: 'heartgold-soulsilver', versions: ['heartgold', 'soulsilver'] },
@@ -406,6 +406,10 @@ async function build(gameId) {
   fs.writeFileSync(path.join(ROOT, `public/recs/${gameId}.json`), JSON.stringify(out));
 }
 
+// Only run when called as `node scripts/recommend.mjs` (scripts/areas.mjs imports the helpers above).
+import { pathToFileURL } from 'node:url';
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
 const wanted = process.argv.slice(2);
 const games = (wanted.length ? wanted : Object.keys(GAMES)).filter((g) => fs.existsSync(path.join(ROOT, `scripts/checkpoints/${GAMES[g].checkpointsFrom ?? g}.json`)));
 for (const g of games) { console.log(g); await build(g); }
+}

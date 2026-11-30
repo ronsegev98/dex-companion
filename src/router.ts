@@ -1,7 +1,7 @@
 // Tiny router. Each page we open records how deep we are (a tab's top screen = 0),
 // so Home can jump straight back in one step, however deep you went.
 //
-// Routes: #/ (Pokédex)  #/teams  #/teams/<id>  #/guide  #/p/<speciesId>
+// Routes: #/ (Pokédex)  #/teams  #/teams/<id>  #/guide  #/areas  #/p/<speciesId>
 
 const depth = (): number => (history.state && typeof history.state.depth === 'number' ? history.state.depth : 0);
 const notify = () => window.dispatchEvent(new HashChangeEvent('hashchange'));
@@ -15,14 +15,15 @@ function push(hash: string, e?: { preventDefault(): void }) {
 export const openPokemon = (speciesId: number, e?: { preventDefault(): void }) => push(`#/p/${speciesId}`, e);
 export const openTeam = (teamId: string) => push(`#/teams/${teamId}`);
 
-export type TabId = 'dex' | 'teams' | 'guide';
-const TAB_HASH: Record<TabId, string> = { dex: '#/', teams: '#/teams', guide: '#/guide' };
+export type TabId = 'dex' | 'teams' | 'guide' | 'areas';
+const TAB_HASH: Record<TabId, string> = { dex: '#/', teams: '#/teams', guide: '#/guide', areas: '#/areas' };
 
 /** Which bottom tab the current page belongs to (a Pokémon page belongs to the tab you opened it from). */
 export function currentTab(): TabId {
   const h = window.location.hash;
   if (h.startsWith('#/teams')) return 'teams';
   if (h.startsWith('#/guide')) return 'guide';
+  if (h.startsWith('#/areas')) return 'areas';
   if (h.startsWith('#/p/') && history.state?.tab) return history.state.tab;
   return 'dex';
 }

@@ -33,7 +33,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return; // PokéAPI etc. handled by the app itself
 
   // Guide data keeps its file name between updates, so check the network first (saved copy when offline).
-  if (url.pathname.includes('/recs/')) {
+  if (url.pathname.includes('/recs/') || url.pathname.includes('/areas/')) {
     event.respondWith(
       fetch(req)
         .then((res) => { const copy = res.clone(); caches.open(SHELL).then((c) => c.put(req, copy)); return res; })
