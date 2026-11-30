@@ -1,0 +1,93 @@
+{
+  "game": "black-white",
+  "starters": ["snivy", "tepig", "oshawott"],
+  "unlocks": { "surf": "gym7" },
+  "checkpoints": [
+    {
+      "id": "gym1",
+      "label": "Cilan, Chili or Cress",
+      "place": "Striaton City",
+      "opponents": ["grass", "fire", "water"],
+      "aceLevel": 14,
+      "newAreas": ["nuvema-town-area", "unova-route-1-area", "unova-route-2-area", "striaton-city-area", "dreamyard-area"],
+      "items": []
+    },
+    {
+      "id": "gym2",
+      "label": "Lenora",
+      "place": "Nacrene City",
+      "opponents": ["normal"],
+      "aceLevel": 20,
+      "newAreas": ["unova-route-3-area", "wellspring-cave-area", "nacrene-city-dyes-house"],
+      "items": []
+    },
+    {
+      "id": "gym3",
+      "label": "Burgh",
+      "place": "Castelia City",
+      "opponents": ["bug"],
+      "aceLevel": 23,
+      "newAreas": ["pinwheel-forest-outside", "pinwheel-forest-inside"],
+      "items": ["moon-stone", "fire-stone", "water-stone", "leaf-stone"]
+    },
+    {
+      "id": "gym4",
+      "label": "Elesa",
+      "place": "Nimbasa City",
+      "opponents": ["electric"],
+      "aceLevel": 27,
+      "newAreas": ["unova-route-4-area", "desert-resort-entrance", "desert-resort-area", "relic-castle-a", "nacrene-city-nacrene-museum"],
+      "items": ["sun-stone"]
+    },
+    {
+      "id": "gym5",
+      "label": "Clay",
+      "place": "Driftveil City",
+      "opponents": ["ground"],
+      "aceLevel": 31,
+      "newAreas": ["unova-route-16-area", "lostlorn-forest-area", "unova-route-5-area", "driftveil-drawbridge-area", "driftveil-city-area", "cold-storage-area"],
+      "items": []
+    },
+    {
+      "id": "gym6",
+      "label": "Skyla",
+      "place": "Mistralton City",
+      "opponents": ["flying"],
+      "aceLevel": 39,
+      "newAreas": ["unova-route-6-area", "chargestone-cave-1f", "chargestone-cave-b1f", "chargestone-cave-b2f"],
+      "items": ["thunder-stone", "shiny-stone"]
+    },
+    {
+      "id": "gym7",
+      "label": "Brycen",
+      "place": "Icirrus City",
+      "opponents": ["ice"],
+      "aceLevel": 39,
+      "newAreas": ["unova-route-7-area", "celestial-tower-2f", "celestial-tower-3f", "celestial-tower-4f", "celestial-tower-5f", "twist-mountain-b1f-3f", "icirrus-city-area", "mistralton-cave-area"],
+      "items": []
+    },
+    {
+      "id": "gym8",
+      "label": "Drayden (Black) / Iris (White)",
+      "place": "Opelucid City",
+      "opponents": ["dragon"],
+      "aceLevel": 43,
+      "newAreas": ["dragonspiral-tower-entrance", "dragonspiral-tower-outside", "dragonspiral-tower-1f", "dragonspiral-tower-2f", "relic-castle-b", "relic-castle-c", "unova-route-8-area", "moor-of-icirrus-area"],
+      "items": []
+    },
+    {
+      "id": "elite4",
+      "label": "Elite Four, N and Ghetsis",
+      "place": "Pokémon League / N's Castle",
+      "opponents": ["ghost", "dark", "psychic", "fighting", "water", "ground", "fire", "steel", "flying", "dragon", "electric", "rock", "ice", "normal"],
+      "aceLevel": 54,
+      "newAreas": ["unova-route-9-area", "unova-route-10-area", "unova-route-10-victory-road-gate", "unova-victory-road-outside",
+        "unova-victory-road-unknown-area-53", "unova-victory-road-unknown-area-54", "unova-victory-road-unknown-area-55",
+        "unova-victory-road-unknown-area-57", "unova-victory-road-1f-unknown-room", "unova-victory-road-unknown-area-59",
+        "unova-victory-road-unknown-area-60", "unova-victory-road-unknown-area-61", "unova-victory-road-unknown-area-62",
+        "unova-victory-road-unknown-area-63", "unova-victory-road-unknown-area-64", "unova-victory-road-unknown-area-65",
+        "unova-victory-road-unknown-area-66", "ns-castle-throne-room"],
+      "items": ["dusk-stone", "dawn-stone"]
+    }
+  ]
+}

@@ -169,3 +169,9 @@ export async function loadNationalDex(game: Game): Promise<DexEntry[]> {
       return { ...s, pokemonId: form.id, types: preFairyTypes(form.types, game.gen) };
     });
 }
+
+/** Every Pokémon form's types in this game, by PokéAPI pokemon id (for team analysis). */
+export async function typesById(game: Game): Promise<Map<number, string[]>> {
+  const idx = await loadTypeIndex();
+  return new Map([...idx.byName.values()].map((v) => [v.id, preFairyTypes(v.types, game.gen)]));
+}

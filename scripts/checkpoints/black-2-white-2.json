@@ -1,0 +1,245 @@
+{
+  "game": "black-2-white-2",
+  "starters": [
+    "snivy",
+    "tepig",
+    "oshawott"
+  ],
+  "unlocks": {
+    "surf": "gym6"
+  },
+  "checkpoints": [
+    {
+      "id": "gym1",
+      "label": "Cheren",
+      "place": "Aspertia City",
+      "opponents": [
+        "normal"
+      ],
+      "aceLevel": 13,
+      "newAreas": [
+        "aspertia-city-area",
+        "unova-route-19-area",
+        "unova-route-20-area",
+        "floccesy-ranch-outer",
+        "floccesy-ranch-inner",
+        "floccesy-ranch-hidden-grotto"
+      ],
+      "items": []
+    },
+    {
+      "id": "gym2",
+      "label": "Roxie",
+      "place": "Virbank City",
+      "opponents": [
+        "poison"
+      ],
+      "aceLevel": 18,
+      "newAreas": [
+        "virbank-city-area",
+        "virbank-complex-outer",
+        "virbank-complex-inner"
+      ],
+      "items": []
+    },
+    {
+      "id": "gym3",
+      "label": "Burgh",
+      "place": "Castelia City",
+      "opponents": [
+        "bug"
+      ],
+      "aceLevel": 24,
+      "newAreas": [
+        "castelia-city-area",
+        "castelia-sewers-area",
+        "castelia-sewers-unknown-area-38",
+        "relic-passage-castelia-sewers-entrance"
+      ],
+      "items": []
+    },
+    {
+      "id": "gym4",
+      "label": "Elesa",
+      "place": "Nimbasa City",
+      "opponents": [
+        "electric"
+      ],
+      "aceLevel": 30,
+      "newAreas": [
+        "unova-route-4-area",
+        "desert-resort-entrance",
+        "desert-resort-area",
+        "relic-castle-a",
+        "relic-castle-c",
+        "unova-route-5-area",
+        "unova-route-5-hidden-grotto",
+        "unova-route-16-area",
+        "lostlorn-forest-area",
+        "lostlorn-forest-hidden-grotto"
+      ],
+      "items": [
+        "sun-stone"
+      ]
+    },
+    {
+      "id": "gym5",
+      "label": "Clay",
+      "place": "Driftveil City",
+      "opponents": [
+        "ground"
+      ],
+      "aceLevel": 33,
+      "newAreas": [
+        "driftveil-drawbridge-area",
+        "unova-route-6-area",
+        "unova-route-6-weather-institute",
+        "unova-route-6-hidden-grotto-near-pokemon-breeder",
+        "chargestone-cave-1f",
+        "chargestone-cave-b1f",
+        "chargestone-cave-b2f"
+      ],
+      "items": [
+        "thunder-stone",
+        "moon-stone",
+        "shiny-stone"
+      ]
+    },
+    {
+      "id": "gym6",
+      "label": "Skyla",
+      "place": "Mistralton City",
+      "opponents": [
+        "flying"
+      ],
+      "aceLevel": 39,
+      "newAreas": [
+        "driftveil-city-area",
+        "relic-passage-pwt-entrance",
+        "relic-passage-relic-castle-entrance",
+        "unova-route-6-hidden-grotto-mistralton-cave",
+        "mistralton-cave-area",
+        "unova-route-7-area",
+        "unova-route-7-hidden-grotto",
+        "celestial-tower-2f",
+        "celestial-tower-3f",
+        "celestial-tower-4f",
+        "celestial-tower-5f"
+      ],
+      "items": [
+        "fire-stone",
+        "water-stone",
+        "leaf-stone",
+        "razor-claw",
+        "razor-fang"
+      ]
+    },
+    {
+      "id": "gym7",
+      "label": "Drayden",
+      "place": "Opelucid City",
+      "opponents": [
+        "dragon"
+      ],
+      "aceLevel": 48,
+      "newAreas": [
+        "reversal-mountain-unknown-area-48",
+        "reversal-mountain-unknown-area-49",
+        "reversal-mountain-unknown-area-50",
+        "reversal-mountain-unknown-area-51",
+        "reversal-mountain-unknown-area-52",
+        "reversal-mountain-unknown-area-53",
+        "reversal-mountain-unknown-area-54",
+        "reversal-mountain-unknown-area-55",
+        "reversal-mountain-unknown-area-56",
+        "reversal-mountain-unknown-area-57",
+        "reversal-mountain-unknown-area-58",
+        "reversal-mountain-unknown-area-59",
+        "reversal-mountain-unknown-area-60",
+        "strange-house-1f",
+        "strange-house-b1f",
+        "undella-town-area",
+        "undella-bay-area",
+        "unova-route-14-area",
+        "unova-route-13-area",
+        "unova-route-13-hidden-grotto-giant-chasm",
+        "unova-route-13-hidden-grotto-stairs",
+        "unova-route-12-area",
+        "village-bridge-area",
+        "unova-route-11-area",
+        "unova-route-9-area",
+        "unova-route-9-hidden-grotto"
+      ],
+      "items": [
+        "dusk-stone",
+        "prism-scale"
+      ]
+    },
+    {
+      "id": "gym8",
+      "label": "Marlon",
+      "place": "Humilau City",
+      "opponents": [
+        "water"
+      ],
+      "aceLevel": 51,
+      "newAreas": [
+        "humilau-city-area"
+      ],
+      "items": []
+    },
+    {
+      "id": "elite4",
+      "label": "Elite Four and Iris",
+      "place": "Pok\u00e9mon League",
+      "opponents": [
+        "ghost",
+        "dark",
+        "psychic",
+        "fighting",
+        "ground",
+        "fire",
+        "flying",
+        "steel",
+        "dragon",
+        "rock",
+        "water",
+        "ice"
+      ],
+      "aceLevel": 59,
+      "newAreas": [
+        "unova-route-22-area",
+        "unova-route-22-hidden-grotto",
+        "unova-route-21-area",
+        "seaside-cave-1f",
+        "seaside-cave-b1f",
+        "giant-chasm-outside",
+        "giant-chasm-area",
+        "giant-chasm-forest",
+        "giant-chasm-forest-cave",
+        "giant-chasm-hidden-grotto",
+        "unova-route-23-area",
+        "unova-route-23-hidden-grotto",
+        "unova-victory-road-2-unknown-area-71",
+        "unova-victory-road-2-unknown-area-72",
+        "unova-victory-road-2-unknown-area-73",
+        "unova-victory-road-2-unknown-area-74",
+        "unova-victory-road-2-unknown-area-75",
+        "unova-victory-road-2-unknown-area-76",
+        "unova-victory-road-2-unknown-area-77",
+        "unova-victory-road-2-unknown-area-78",
+        "unova-victory-road-2-unknown-area-79",
+        "unova-victory-road-2-unknown-area-80",
+        "unova-victory-road-7f",
+        "abundant-shrine-area",
+        "abundant-shrine-hidden-grotto-near-youngster",
+        "abundant-shrine-hidden-grotto-shrine"
+      ],
+      "items": [
+        "electirizer",
+        "magmarizer",
+        "dragon-scale"
+      ]
+    }
+  ]
+}

@@ -3,6 +3,10 @@ import { gameById, type Game } from './games';
 import { GamePicker } from './GamePicker';
 import { DexList } from './DexList';
 import { Detail } from './Detail';
+import { TeamScreen, TeamsScreen } from './Teams';
+import { GuideScreen } from './Guide';
+import { TabBar } from './TabBar';
+import { currentTab } from './router';
 
 const GAME_KEY = 'dex.game';
 
@@ -22,15 +26,17 @@ function useHashRoute() {
       window.removeEventListener('popstate', on);
     };
   }, []);
-  const m = hash.match(/^#\/p\/(\d+)/);
-  return m ? Number(m[1]) : null;
+  const p = hash.match(/^#\/p\/(\d+)/);
+  const t = hash.match(/^#\/teams\/([\w-]+)/);
+  return { speciesId: p ? Number(p[1]) : null, teamId: t ? t[1] : null, tab: currentTab() };
 }
 
 export default function App() {
   // The chosen game is saved on the phone, so you pick it once and never again.
   const [game, setGame] = useState<Game | null>(() => gameById(readStored(GAME_KEY)));
   const [pickerOpen, setPickerOpen] = useState(false);
-  const speciesId = useHashRoute();
+  const { speciesId, teamId, tab } = useHashRoute();
+  const hasGuide = game?.console === 'DS' || game?.console === '3DS';
 
   const choose = (g: Game) => {
     setGame(g);
@@ -48,8 +54,12 @@ export default function App() {
 
   return (
     <>
-      <DexList game={game} onChangeGame={() => setPickerOpen(true)} hidden={speciesId !== null} />
+      {/* The list stays mounted (just hidden) so your search, filters and scroll spot survive. */}
+      <DexList game={game} onChangeGame={() => setPickerOpen(true)} hidden={speciesId !== null || tab !== 'dex'} />
       {speciesId !== null && <Detail key={`${game.id}-${speciesId}`} game={game} speciesId={speciesId} />}
+      {speciesId === null && tab === 'teams' && (teamId ? <TeamScreen key={teamId} game={game} teamId={teamId} /> : <TeamsScreen game={game} />)}
+      {speciesId === null && tab === 'guide' && (hasGuide ? <GuideScreen game={game} /> : <p className="empty screen">The Guide covers DS and 3DS games.</p>)}
+      {speciesId === null && <TabBar active={tab} showGuide={hasGuide} />}
       {pickerOpen && (
         <div className="sheet-backdrop" onClick={() => setPickerOpen(false)}>
           <div className="sheet" onClick={(e) => e.stopPropagation()}>

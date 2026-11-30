@@ -1,0 +1,88 @@
+{
+  "game": "diamond-pearl",
+  "starters": ["turtwig","chimchar","piplup"],
+  "unlocks": {"old-rod":"gym1","rock-smash":"gym2","good-rod":"gym3","surf":"gym6"},
+  "checkpoints": [
+    {
+      "id": "gym1",
+      "label": "Roark",
+      "place": "Oreburgh City",
+      "opponents": ["rock", "ground"],
+      "aceLevel": 14,
+      "newAreas": ["twinleaf-town-area", "sinnoh-route-201-area", "lake-verity-before-galactic-intervention", "sinnoh-route-202-area", "sinnoh-route-203-area", "oreburgh-gate-1f", "oreburgh-mine-1f", "oreburgh-mine-b1f", "oreburgh-city-north-west-house"],
+      "items": []
+    },
+    {
+      "id": "gym2",
+      "label": "Gardenia",
+      "place": "Eterna City",
+      "opponents": ["grass", "poison"],
+      "aceLevel": 22,
+      "newAreas": ["sinnoh-route-204-south-towards-jubilife-city", "sinnoh-route-204-north-towards-floaroma-town", "ravaged-path-area", "oreburgh-gate-b1f", "floaroma-meadow-area", "valley-windworks-area", "sinnoh-route-205-south-towards-floaroma-town", "eterna-forest-area", "sinnoh-route-205-east-towards-eterna-city", "eterna-city-area", "eterna-city-eterna-condominiums", "sinnoh-route-211-west-towards-eterna-city", "mt-coronet-1f-route-211"],
+      "items": ["leaf-stone"]
+    },
+    {
+      "id": "gym3",
+      "label": "Maylene",
+      "place": "Veilstone City",
+      "opponents": ["fighting", "psychic", "steel"],
+      "aceLevel": 30,
+      "newAreas": ["old-chateau-entrance", "old-chateau-dining-room", "old-chateau-2f-private-room", "old-chateau-2f", "old-chateau-2f-leftmost-room", "old-chateau-2f-left-room", "old-chateau-2f-middle-room", "old-chateau-2f-right-room", "old-chateau-2f-rightmost-room", "sinnoh-route-206-area", "sinnoh-route-207-area", "mt-coronet-1f-route-207", "sinnoh-route-208-area", "hearthome-city-west-gate", "sinnoh-route-209-area", "lost-tower-1f", "lost-tower-2f", "lost-tower-3f", "lost-tower-4f", "lost-tower-5f", "solaceon-ruins-2f", "solaceon-ruins-1f", "solaceon-ruins-b1f-a", "solaceon-ruins-b1f-b", "solaceon-ruins-b1f-c", "solaceon-ruins-b2f-a", "solaceon-ruins-b2f-b", "solaceon-ruins-b2f-c", "solaceon-ruins-b3f-a", "solaceon-ruins-b3f-b", "solaceon-ruins-b3f-c", "solaceon-ruins-b3f-d", "solaceon-ruins-b3f-e", "solaceon-ruins-b4f-a", "solaceon-ruins-b4f-b", "solaceon-ruins-b4f-c", "solaceon-ruins-b4f-d", "solaceon-ruins-b5f", "sinnoh-route-210-south-towards-solaceon-town", "sinnoh-route-215-area"],
+      "items": ["oval-stone"]
+    },
+    {
+      "id": "gym4",
+      "label": "Crasher Wake",
+      "place": "Pastoria City",
+      "opponents": ["water", "flying", "ground"],
+      "aceLevel": 30,
+      "newAreas": ["sinnoh-route-214-area", "ruin-maniac-cave-0-9-different-unown-caught", "valor-lakefront-area", "sinnoh-route-213-area", "pastoria-city-area", "great-marsh-area-1", "great-marsh-area-2", "great-marsh-area-3", "great-marsh-area-4", "great-marsh-area-5", "great-marsh-area-6", "sinnoh-route-212-north-towards-hearthome-city", "sinnoh-route-212-east-towards-pastoria-city"],
+      "items": ["water-stone", "sun-stone"]
+    },
+    {
+      "id": "gym5",
+      "label": "Fantina",
+      "place": "Hearthome City",
+      "opponents": ["ghost", "flying", "poison"],
+      "aceLevel": 36,
+      "newAreas": ["sinnoh-route-210-west-towards-celestic-town", "celestic-town-area", "sinnoh-route-211-east-towards-celestic-town"],
+      "items": ["kings-rock", "dusk-stone"]
+    },
+    {
+      "id": "gym6",
+      "label": "Byron",
+      "place": "Canalave City",
+      "opponents": ["steel", "psychic", "ground", "rock"],
+      "aceLevel": 39,
+      "newAreas": ["sinnoh-route-218-area", "canalave-city-area", "fuego-ironworks-area", "sinnoh-route-219-area", "sinnoh-sea-route-220-area", "sinnoh-route-221-area"],
+      "items": ["fire-stone"]
+    },
+    {
+      "id": "gym7",
+      "label": "Candice",
+      "place": "Snowpoint City",
+      "opponents": ["ice", "grass", "dark", "fighting", "psychic"],
+      "aceLevel": 42,
+      "newAreas": ["iron-island-area", "iron-island-1f", "iron-island-b1f-left", "iron-island-b1f-right", "iron-island-b2f-right", "iron-island-b2f-left", "iron-island-b3f", "lake-valor-area", "lake-verity-after-galactic-intervention", "wayward-cave-1f", "mt-coronet-b1f", "mt-coronet-1f-route-216", "sinnoh-route-216-area", "sinnoh-route-217-area", "acuity-lakefront-area", "snowpoint-city-north-west-house", "wayward-cave-b1f"],
+      "items": ["shiny-stone", "metal-coat"]
+    },
+    {
+      "id": "gym8",
+      "label": "Volkner",
+      "place": "Sunyshore City",
+      "opponents": ["electric", "normal", "water"],
+      "aceLevel": 49,
+      "newAreas": ["lake-acuity-area", "mt-coronet-2f", "mt-coronet-3f", "mt-coronet-exterior-snowfall", "mt-coronet-4f", "mt-coronet-4f-small-room", "mt-coronet-5f", "mt-coronet-6f", "mt-coronet-exterior-blizzard", "mt-coronet-1f-from-exterior", "lake-valor-cavern", "lake-acuity-cavern", "sinnoh-route-222-area", "sunyshore-city-area", "spear-pillar-area"],
+      "items": []
+    },
+    {
+      "id": "elite4",
+      "label": "Elite Four & Cynthia",
+      "place": "Pokémon League",
+      "opponents": ["bug", "poison", "flying", "fighting", "dark", "water", "ground", "rock", "fire", "steel", "normal", "ghost", "psychic", "grass", "dragon"],
+      "aceLevel": 66,
+      "newAreas": ["sinnoh-sea-route-223-area", "sinnoh-pokemon-league-area", "sinnoh-victory-road-1f", "sinnoh-victory-road-2f", "sinnoh-victory-road-b1f", "ruin-maniac-cave-10-25-different-unown-caught", "maniac-tunnel-26-plus-different-unown-caught"],
+      "items": ["razor-claw"]
+    }
+  ]
+}

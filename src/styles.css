@@ -83,6 +83,12 @@ h1, h2, h3, p { margin: 0; }
 .segmented { display: flex; background: var(--fill); border-radius: 10px; padding: 2px; margin-top: 10px; }
 .segmented button { flex: 1; padding: 7px 6px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
 .segmented button.on { background: var(--card); color: var(--text); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12); }
+.type-filter { display: flex; gap: 6px; overflow-x: auto; margin: 10px -16px 0; padding: 0 16px 2px; scrollbar-width: none; }
+.type-filter::-webkit-scrollbar { display: none; }
+.type-chip { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px 5px 9px; border-radius: 999px; background: var(--card); box-shadow: var(--shadow); font-size: 13px; font-weight: 600; }
+.type-chip::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--dot); }
+.type-chip.on { color: #fff; text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2); padding-left: 11px; }
+.type-chip.on::before { display: none; }
 
 .dex-list { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .dex-row { display: flex; align-items: center; gap: 10px; padding: 4px 14px 4px 6px; background: var(--card); border-radius: 16px; box-shadow: var(--shadow); min-height: 68px; }
@@ -201,3 +207,93 @@ h1, h2, h3, p { margin: 0; }
 .center { display: flex; justify-content: center; padding: 40px; }
 .spinner { width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--fill); border-top-color: var(--brand); animation: spin 0.8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Tab bar ---------- */
+.list-screen, .tab-screen { padding-bottom: calc(var(--safe-bottom) + 96px); }
+.tab-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; justify-content: space-around;
+  padding: 6px 8px calc(var(--safe-bottom) + 4px);
+  background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--line);
+}
+.tab-bar button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 0; font-size: 11px; font-weight: 600; color: var(--faint); }
+.tab-bar button.on { color: var(--brand); }
+
+/* ---------- Teams ---------- */
+.page-header { padding: 6px 0 6px; }
+.page-header .large-title { margin-top: 2px; }
+.page-kicker { font-size: 13px; font-weight: 600; color: var(--muted); }
+.page-header.with-back { display: flex; align-items: center; gap: 12px; padding: 4px 0 12px; }
+.page-header.with-back .nav-btn { flex: none; }
+.team-name-input { flex: 1; min-width: 0; font: inherit; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); background: none; border: 0; border-radius: 10px; padding: 4px 6px; outline: none; }
+.team-name-input:focus { background: var(--fill); }
+
+.team-cards { display: flex; flex-direction: column; gap: 10px; }
+.team-card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px 14px; text-align: left; }
+.team-card:active { transform: scale(0.985); }
+.team-card-head { display: flex; justify-content: space-between; align-items: baseline; }
+.team-card-name { font-weight: 700; font-size: 17px; }
+.team-card-count { font-size: 13px; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.team-card-sprites { display: grid; grid-template-columns: repeat(6, 1fr); justify-items: center; align-items: center; margin-top: 6px; min-height: 48px; }
+.team-card-sprites img { image-rendering: pixelated; }
+.slot-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--fill); }
+
+.big-btn { width: 100%; margin-top: 14px; padding: 14px; border-radius: 14px; background: var(--brand); color: #fff; font-weight: 700; font-size: 16px; }
+.big-btn:disabled { background: var(--fill); color: var(--muted); font-size: 14px; }
+.big-btn.secondary { background: var(--card); color: var(--brand); box-shadow: var(--shadow); }
+.danger-btn { width: 100%; margin-top: 18px; padding: 12px; border-radius: 14px; color: #e0453a; font-weight: 600; background: var(--card); box-shadow: var(--shadow); }
+
+.slots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.slot { position: relative; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); min-height: 132px; }
+.slot-main { display: flex; flex-direction: column; align-items: center; padding: 8px 8px 12px; gap: 2px; }
+.slot-main img { image-rendering: pixelated; }
+.slot-name { font-weight: 700; font-size: 15px; text-align: center; }
+.slot-types { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+.slot-remove { position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; border-radius: 50%; background: var(--fill); color: var(--muted); font-size: 17px; line-height: 26px; }
+.empty-slot { display: flex; align-items: center; justify-content: center; color: var(--brand); font-weight: 700; border: 2px dashed var(--line); box-shadow: none; background: transparent; }
+.empty-slot:disabled { color: transparent; }
+.ok-note { font-size: 14px; color: #3ba55c; font-weight: 600; padding-top: 3px; }
+.card-foot { font-size: 12px; color: var(--faint); margin-top: 10px; }
+
+/* "+ Team" on a Pokémon page */
+.team-add-btn { position: absolute; top: calc(var(--safe-top) + 6px); right: 12px; z-index: 2; height: 38px; padding: 0 14px; border-radius: 999px; font-weight: 700; font-size: 14px; background: color-mix(in srgb, var(--card) 70%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: var(--shadow); }
+.team-add-btn:active { transform: scale(0.95); }
+.sheet.tall { height: 88dvh; }
+.sheet-search { margin: 10px 0 8px; }
+.sheet-list { margin-top: 12px; }
+.sheet-list .game-row:disabled { opacity: 0.45; }
+.picker-row { width: 100%; text-align: left; }
+.mini-sprites { display: flex; flex: none; }
+.mini-sprites img { image-rendering: pixelated; margin-left: -6px; }
+.new-team { color: var(--brand); }
+.toast {
+  position: fixed; left: 50%; bottom: calc(var(--safe-bottom) + 84px); transform: translateX(-50%); z-index: 60;
+  background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-weight: 600; font-size: 14px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25); white-space: nowrap; animation: fade 0.2s ease;
+}
+
+/* ---------- Guide ---------- */
+.guide-versions { margin-top: 0; }
+.guide-label { margin-top: 18px; }
+.starter-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.starter { display: flex; flex-direction: column; align-items: center; padding: 6px 4px 10px; border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); font-weight: 600; font-size: 14px; border: 2px solid transparent; }
+.starter img { image-rendering: pixelated; }
+.starter.on { border-color: var(--brand); }
+.step-chips { margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
+.next-fight { margin-top: 6px; display: flex; flex-direction: column; gap: 2px; }
+.next-kicker { font-size: 12px; font-weight: 700; color: var(--brand); text-transform: uppercase; letter-spacing: 0.04em; }
+.next-fight h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+.next-place { font-size: 14px; color: var(--muted); }
+.next-types { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.rec-team { margin-top: 12px; }
+.rec-row { display: flex; gap: 10px; padding: 10px 14px 12px 8px; align-items: flex-start; }
+.rec-row + .rec-row { border-top: 1px solid var(--line); }
+.rec-row img { flex: none; image-rendering: pixelated; }
+.rec-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.rec-name { font-weight: 700; font-size: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.rec-types { display: inline-flex; gap: 4px; }
+.rec-line { font-size: 13px; color: var(--muted); }
+.rec-why { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+.why { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: color-mix(in srgb, #3ba55c 16%, transparent); color: #2f9a50; }
+.why.warn { background: color-mix(in srgb, #e0453a 14%, transparent); color: #d4463c; }
+.guide-foot { padding: 0 4px; }

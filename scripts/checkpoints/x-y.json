@@ -1,0 +1,160 @@
+{
+  "game": "x-y",
+  "starters": ["chespin", "fennekin", "froakie"],
+  "unlocks": {
+    "old-rod": "gym2",
+    "rock-smash": "gym2",
+    "good-rod": "gym4",
+    "surf": "gym4",
+    "super-rod": "gym7"
+  },
+  "checkpoints": [
+    {
+      "id": "gym1",
+      "label": "Viola",
+      "place": "Santalune City",
+      "opponents": ["bug"],
+      "aceLevel": 12,
+      "newAreas": [
+        "aquacorde-town-area",
+        "kalos-route-2-area",
+        "santalune-forest-area",
+        "kalos-route-3-area",
+        "kalos-route-22-area"
+      ],
+      "items": []
+    },
+    {
+      "id": "gym2",
+      "label": "Grant",
+      "place": "Cyllage City",
+      "opponents": ["rock"],
+      "aceLevel": 25,
+      "newAreas": [
+        "kalos-route-4-area",
+        "lumiose-city-area",
+        "kalos-route-5-area",
+        "kalos-route-6-area",
+        "parfum-palace-area",
+        "kalos-route-7-area",
+        "kalos-berry-fields-area",
+        "connecting-cave-area",
+        "kalos-route-8-area",
+        "ambrette-town-area",
+        "kalos-route-9-area",
+        "glittering-cave-unknown-area-303",
+        "glittering-cave-unknown-area-304",
+        "cyllage-city-area"
+      ],
+      "items": ["fire-stone", "water-stone", "leaf-stone"]
+    },
+    {
+      "id": "gym3",
+      "label": "Korrina",
+      "place": "Shalour City",
+      "opponents": ["fighting"],
+      "aceLevel": 32,
+      "newAreas": [
+        "kalos-route-10-area",
+        "kalos-route-11-area",
+        "reflection-cave-unknown-area-305",
+        "reflection-cave-unknown-area-306",
+        "reflection-cave-unknown-area-307",
+        "reflection-cave-unknown-area-308",
+        "shalour-city-area"
+      ],
+      "items": ["thunder-stone", "moon-stone"]
+    },
+    {
+      "id": "gym4",
+      "label": "Ramos",
+      "place": "Coumarine City",
+      "opponents": ["grass"],
+      "aceLevel": 34,
+      "newAreas": [
+        "tower-of-mastery-area",
+        "kalos-route-12-area",
+        "azure-bay-area"
+      ],
+      "items": ["dawn-stone", "shiny-stone", "whipped-dream", "sachet", "deep-sea-tooth", "deep-sea-scale"]
+    },
+    {
+      "id": "gym5",
+      "label": "Clemont",
+      "place": "Lumiose City",
+      "opponents": ["electric"],
+      "aceLevel": 37,
+      "newAreas": [
+        "kalos-route-13-area"
+      ],
+      "items": ["sun-stone"]
+    },
+    {
+      "id": "gym6",
+      "label": "Valerie",
+      "place": "Laverre City",
+      "opponents": ["fairy"],
+      "aceLevel": 42,
+      "newAreas": [
+        "kalos-route-14-area",
+        "laverre-city-area"
+      ],
+      "items": []
+    },
+    {
+      "id": "gym7",
+      "label": "Olympia",
+      "place": "Anistar City",
+      "opponents": ["psychic"],
+      "aceLevel": 48,
+      "newAreas": [
+        "kalos-route-15-area",
+        "lost-hotel-area",
+        "kalos-route-16-area",
+        "frost-cavern-unknown-area-313",
+        "frost-cavern-unknown-area-314",
+        "frost-cavern-unknown-area-315",
+        "frost-cavern-unknown-area-316",
+        "frost-cavern-unknown-area-317",
+        "kalos-route-17-area"
+      ],
+      "items": ["metal-coat", "protector"]
+    },
+    {
+      "id": "gym8",
+      "label": "Wulfric",
+      "place": "Snowbelle City",
+      "opponents": ["ice"],
+      "aceLevel": 59,
+      "newAreas": [
+        "team-flare-secret-hq-area",
+        "kalos-route-18-area",
+        "terminus-cave-1f",
+        "terminus-cave-b1f-left",
+        "terminus-cave-b1f-right",
+        "terminus-cave-b2f",
+        "couriway-town-area",
+        "kalos-route-19-area"
+      ],
+      "items": ["dusk-stone", "reaper-cloth", "dragon-scale", "prism-scale"]
+    },
+    {
+      "id": "elite4",
+      "label": "Elite Four & Champion Diantha",
+      "place": "Pokémon League",
+      "opponents": ["fire", "water", "steel", "dragon", "fighting", "flying", "rock", "ice", "ghost", "grass", "psychic", "fairy"],
+      "aceLevel": 68,
+      "newAreas": [
+        "kalos-route-20-area",
+        "pokemon-village-area",
+        "kalos-route-21-area",
+        "kalos-victory-road-unknown-area-322",
+        "kalos-victory-road-unknown-area-324",
+        "kalos-victory-road-unknown-area-326",
+        "kalos-victory-road-outside",
+        "kalos-victory-road-unknown-area-328"
+      ],
+      "items": ["oval-stone"]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "game": "sun-moon",
+  "starters": ["rowlet", "litten", "popplio"],
+  "unlocks": { "rock-smash": "trial2", "surf": "trial3", "old-rod": "trial3", "good-rod": "trial3", "super-rod": "trial3" },
+  "checkpoints": [
+    {
+      "id": "trial1", "label": "Ilima (Totem Gumshoos / Totem Raticate)", "place": "Verdant Cavern",
+      "opponents": ["normal", "dark"], "aceLevel": 12,
+      "newAreas": ["iki-town-area", "alola-route-1-east", "alola-route-1-south", "alola-route-1-west", "alola-route-1-hauoli-outskirts",
+        "hauoli-city-main", "hauoli-city-shopping-district", "alola-route-2-main", "alola-route-2-north", "alola-route-2-south",
+        "hauoli-cemetery-area", "alola-berry-fields-area", "verdant-cavern-trial-site"],
+      "items": []
+    },
+    {
+      "id": "kahuna1", "label": "Kahuna Hala", "place": "Iki Town",
+      "opponents": ["fighting"], "aceLevel": 15,
+      "newAreas": ["alola-route-3-main", "alola-route-3-north", "alola-route-3-south", "melemele-meadow-area"],
+      "items": []
+    },
+    {
+      "id": "trial2", "label": "Lana (Totem Wishiwashi)", "place": "Brooklet Hill",
+      "opponents": ["water"], "aceLevel": 20,
+      "newAreas": ["ten-carat-hill-inside", "ten-carat-hill-farthest-hollow", "alola-route-4-area", "paniola-town-area", "paniola-ranch-area",
+        "alola-route-5-area", "brooklet-hill-main", "brooklet-hill-north", "brooklet-hill-south", "brooklet-hill-totems-den"],
+      "items": ["oval-stone"]
+    },
+    {
+      "id": "trial3", "label": "Kiawe (Totem Salazzle)", "place": "Wela Volcano Park",
+      "opponents": ["poison", "fire"], "aceLevel": 22,
+      "newAreas": ["alola-route-6-north", "alola-route-6-south", "melemele-sea-area", "seaward-cave-area", "kalae-bay-area",
+        "alola-route-7-area", "wela-volcano-park-area"],
+      "items": []
+    },
+    {
+      "id": "trial4", "label": "Mallow (Totem Lurantis)", "place": "Lush Jungle",
+      "opponents": ["grass", "normal", "flying"], "aceLevel": 24,
+      "newAreas": ["alola-route-8-main", "alola-route-8-fossil-restoration-center", "lush-jungle-east-cave", "lush-jungle-north",
+        "lush-jungle-south", "lush-jungle-west"],
+      "items": []
+    },
+    {
+      "id": "kahuna2", "label": "Kahuna Olivia", "place": "Ruins of Life",
+      "opponents": ["rock"], "aceLevel": 27,
+      "newAreas": ["digletts-tunnel-area", "alola-route-9-main", "konikoni-city-area", "memorial-hill-area", "akala-outskirts-area"],
+      "items": ["fire-stone", "water-stone", "thunder-stone", "leaf-stone"]
+    },
+    {
+      "id": "trial5", "label": "Sophocles (Totem Vikavolt)", "place": "Hokulani Observatory",
+      "opponents": ["bug", "electric"], "aceLevel": 29,
+      "newAreas": ["hano-beach-area", "malie-city-main", "malie-garden-area", "malie-city-outer-cape", "alola-route-10-area", "mount-hokulani-main"],
+      "items": ["dusk-stone"]
+    },
+    {
+      "id": "trial6", "label": "Acerola (Totem Mimikyu)", "place": "Thrifty Megamart (Abandoned Site)",
+      "opponents": ["ghost", "fairy", "poison"], "aceLevel": 33,
+      "newAreas": ["alola-route-11-area", "alola-route-12-area", "blush-mountain-area", "secluded-shore-area", "alola-route-13-area",
+        "tapu-village-area", "alola-route-15-main", "alola-route-14-area", "thrifty-megamart-abandoned-site"],
+      "items": ["sun-stone", "moon-stone"]
+    },
+    {
+      "id": "kahuna3", "label": "Kahuna Nanu", "place": "Malie City",
+      "opponents": ["dark", "ghost", "ground"], "aceLevel": 39,
+      "newAreas": ["haina-desert-area", "alola-route-16-main", "ulaula-meadow-area", "alola-route-17-northeast", "alola-route-17-west"],
+      "items": ["ice-stone"]
+    },
+    {
+      "id": "kahuna4", "label": "Kahuna Hapu", "place": "Vast Poni Canyon",
+      "opponents": ["ground", "steel", "water", "dragon"], "aceLevel": 48,
+      "newAreas": ["seafolk-village-main", "seafolk-village-huntail-boat", "poni-wilds-area", "ancient-poni-path-area",
+        "poni-breaker-coast-area", "exeggutor-island-area"],
+      "items": ["shiny-stone", "electirizer", "magmarizer", "prism-scale"]
+    },
+    {
+      "id": "elite4", "label": "Elite Four & Champion Kukui", "place": "Pokémon League",
+      "opponents": ["fighting", "normal", "water", "ice", "rock", "fairy", "electric", "steel", "dark", "ghost", "flying", "grass", "ground", "poison", "fire"],
+      "aceLevel": 58,
+      "newAreas": ["vast-poni-canyon-inside", "vast-poni-canyon-northwest", "vast-poni-canyon-outside", "altar-of-the-sunne-area",
+        "altar-of-the-moone-area", "mount-lanakila-cave", "mount-lanakila-outside"],
+      "items": []
+    }
+  ]
+}

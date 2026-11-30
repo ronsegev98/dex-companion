@@ -9,6 +9,7 @@ import {
 import { TYPE_COLORS, defensiveMatchups } from './types';
 import { Spinner, TypePill } from './ui';
 import { goBack, goHome, openPokemon } from './router';
+import { AddToTeamSheet } from './Teams';
 
 type Tab = 'info' | 'moves' | 'evo' | 'where';
 const TABS: { id: Tab; label: string }[] = [
@@ -26,6 +27,9 @@ export function Detail({ game, speciesId }: { game: Game; speciesId: number }) {
   const [formIdx, setFormIdx] = useState(0);
   const [tab, setTab] = useState<Tab>(() => (store.get('dex.tab') as Tab) || 'info');
   const [error, setError] = useState<string | null>(null);
+  const [adding, setAdding] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+  useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(null), 2200); return () => clearTimeout(t); }, [toast]);
 
   useEffect(() => {
     let alive = true;
@@ -68,6 +72,7 @@ export function Detail({ game, speciesId }: { game: Game; speciesId: number }) {
             </svg>
           </button>
         </div>
+        {pokemon && <button className="team-add-btn" onClick={() => setAdding(true)}>+ Team</button>}
         {pokemon ? (
           <>
             <img className="hero-art" src={pokemon.sprites?.other?.['official-artwork']?.front_default ?? artworkUrl(pokemon.id)} alt={name} />
@@ -109,6 +114,14 @@ export function Detail({ game, speciesId }: { game: Game; speciesId: number }) {
           </div>
         </>
       )}
+      {adding && pokemon && (
+        <AddToTeamSheet
+          game={game}
+          member={{ speciesId, pokemonId: pokemon.id, name: species.name }}
+          onClose={(msg?: string) => { setAdding(false); if (msg) setToast(msg); }}
+        />
+      )}
+      {toast && <div className="toast" role="status">{toast}</div>}
     </div>
   );
 }

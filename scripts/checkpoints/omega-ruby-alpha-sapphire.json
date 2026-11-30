@@ -1,0 +1,176 @@
+{
+  "game": "omega-ruby-alpha-sapphire",
+  "starters": ["treecko", "torchic", "mudkip"],
+  "unlocks": {
+    "old-rod": "gym2",
+    "rock-smash": "gym4",
+    "good-rod": "gym6",
+    "surf": "gym6",
+    "super-rod": "gym7",
+    "dive": "gym8"
+  },
+  "checkpoints": [
+    {
+      "id": "gym1",
+      "label": "Roxanne",
+      "place": "Rustboro City",
+      "opponents": ["rock"],
+      "aceLevel": 14,
+      "newAreas": [
+        "hoenn-route-101-area",
+        "hoenn-route-103-area",
+        "hoenn-route-102-area",
+        "hoenn-route-104-south-oras",
+        "petalburg-woods-area",
+        "hoenn-route-104-north-oras"
+      ],
+      "items": []
+    },
+    {
+      "id": "gym2",
+      "label": "Brawly",
+      "place": "Dewford Town",
+      "opponents": ["fighting"],
+      "aceLevel": 16,
+      "newAreas": [
+        "hoenn-route-116-area",
+        "rusturf-tunnel-area",
+        "hoenn-route-106-area",
+        "granite-cave-1f",
+        "granite-cave-b1f",
+        "granite-cave-b2f"
+      ],
+      "items": []
+    },
+    {
+      "id": "gym3",
+      "label": "Wattson",
+      "place": "Mauville City",
+      "opponents": ["electric"],
+      "aceLevel": 21,
+      "newAreas": [
+        "hoenn-route-109-area",
+        "slateport-city-contest-hall",
+        "hoenn-route-110-area",
+        "hoenn-route-117-area",
+        "verdanturf-town-contest-hall",
+        "hoenn-route-118-area"
+      ],
+      "items": []
+    },
+    {
+      "id": "gym4",
+      "label": "Flannery",
+      "place": "Lavaridge Town",
+      "opponents": ["fire"],
+      "aceLevel": 28,
+      "newAreas": [
+        "hoenn-route-112-area",
+        "fiery-path-area",
+        "hoenn-route-113-area",
+        "fallarbor-town-contest-hall",
+        "hoenn-route-114-area",
+        "meteor-falls-area",
+        "hoenn-route-115-area",
+        "jagged-pass-area",
+        "lavaridge-town-area"
+      ],
+      "items": ["moon-stone"]
+    },
+    {
+      "id": "gym5",
+      "label": "Norman",
+      "place": "Petalburg City",
+      "opponents": ["normal"],
+      "aceLevel": 30,
+      "newAreas": [
+        "hoenn-route-111-area"
+      ],
+      "items": ["fire-stone"]
+    },
+    {
+      "id": "gym6",
+      "label": "Winona",
+      "place": "Fortree City",
+      "opponents": ["flying"],
+      "aceLevel": 35,
+      "newAreas": [
+        "hoenn-route-105-area",
+        "hoenn-route-107-area",
+        "hoenn-route-108-area",
+        "new-mauville-area",
+        "hoenn-route-119-area",
+        "hoenn-route-119-weather-institute",
+        "hoenn-route-120-area",
+        "scorched-slab-b1f",
+        "scorched-slab-b2f"
+      ],
+      "items": ["leaf-stone", "thunder-stone", "metal-coat"]
+    },
+    {
+      "id": "gym7",
+      "label": "Tate & Liza",
+      "place": "Mossdeep City",
+      "opponents": ["psychic"],
+      "aceLevel": 45,
+      "newAreas": [
+        "southern-island-area",
+        "hoenn-route-121-area",
+        "hoenn-safari-zone-sw",
+        "hoenn-safari-zone-se",
+        "hoenn-safari-zone-nwmach-bike-area",
+        "hoenn-safari-zone-neacro-bike-area",
+        "lilycove-city-contest-hall",
+        "mt-pyre-1f",
+        "mt-pyre-2f",
+        "mt-pyre-3f",
+        "mt-pyre-4f",
+        "mt-pyre-outside",
+        "mt-pyre-summit",
+        "hoenn-route-123-area",
+        "team-aqua-hideout-area",
+        "team-magma-hideout-area",
+        "mossdeep-space-center-area",
+        "shoal-cave-high-tide",
+        "shoal-cave-low-tide",
+        "shoal-cave-b1f",
+        "shoal-cave-b2f",
+        "shoal-cave-b3f"
+      ],
+      "items": ["sun-stone", "shiny-stone", "kings-rock"]
+    },
+    {
+      "id": "gym8",
+      "label": "Wallace",
+      "place": "Sootopolis City",
+      "opponents": ["water"],
+      "aceLevel": 46,
+      "newAreas": [
+        "hoenn-route-107-underwater",
+        "seafloor-cavern-area",
+        "cave-of-origin-entrance",
+        "cave-of-origin-1f",
+        "cave-of-origin-b1f",
+        "cave-of-origin-b2f",
+        "cave-of-origin-b3f",
+        "cave-of-origin-b4f"
+      ],
+      "items": ["water-stone"]
+    },
+    {
+      "id": "elite4",
+      "label": "Elite Four & Champion Steven",
+      "place": "Ever Grande City",
+      "opponents": ["dark", "ghost", "ice", "dragon", "steel", "flying", "ground", "psychic", "rock", "grass", "bug"],
+      "aceLevel": 59,
+      "newAreas": [
+        "meteor-falls-back",
+        "meteor-falls-b1f",
+        "meteor-falls-backsmall-room",
+        "hoenn-victory-road-1f",
+        "hoenn-victory-road-b1f"
+      ],
+      "items": ["dawn-stone"]
+    }
+  ]
+}

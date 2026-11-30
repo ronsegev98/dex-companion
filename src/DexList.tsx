@@ -4,12 +4,14 @@ import { loadGameDex, loadNationalDex, pretty, searchKey, spriteUrl, type DexEnt
 import { GameSwatch } from './GamePicker';
 import { TypePill } from './ui';
 import { openPokemon } from './router';
+import { TYPE_COLORS, typesForGen } from './types';
 
 type Scope = 'game' | 'all';
 
 export function DexList({ game, onChangeGame, hidden }: { game: Game; onChangeGame: () => void; hidden: boolean }) {
   const [scope, setScope] = useState<Scope>('game');
   const [query, setQuery] = useState('');
+  const [typeFilter, setTypeFilter] = useState<string[]>([]); // up to 2 types, e.g. Water + Ground
   const [lists, setLists] = useState<Partial<Record<Scope, DexEntry[]>>>({});
   const [error, setError] = useState<string | null>(null);
   const savedScroll = useRef(0);
@@ -40,11 +42,16 @@ export function DexList({ game, onChangeGame, hidden }: { game: Game; onChangeGa
   const list = lists[scope];
   const filtered = useMemo(() => {
     if (!list) return [];
+    const byType = typeFilter.length ? list.filter((p) => typeFilter.every((t) => p.types.includes(t))) : list;
     const q = searchKey(query);
-    if (!q) return list;
-    if (/^\d+$/.test(q)) return list.filter((p) => String(p.speciesId) === q.replace(/^0+/, ''));
-    return list.filter((p) => searchKey(pretty(p.name)).includes(q) || searchKey(p.name).includes(q));
-  }, [list, query]);
+    if (!q) return byType;
+    if (/^\d+$/.test(q)) return byType.filter((p) => String(p.speciesId) === q.replace(/^0+/, ''));
+    return byType.filter((p) => searchKey(pretty(p.name)).includes(q) || searchKey(p.name).includes(q));
+  }, [list, query, typeFilter]);
+
+  // Tapping a third type replaces the older pick, so you can never get stuck.
+  const toggleType = (t: string) =>
+    setTypeFilter((cur) => (cur.includes(t) ? cur.filter((x) => x !== t) : [...cur, t].slice(-2)));
 
   return (
     <div className="screen list-screen" style={{ display: hidden ? 'none' : undefined }}>
@@ -76,11 +83,32 @@ export function DexList({ game, onChangeGame, hidden }: { game: Game; onChangeGa
             National{lists.all ? ` · ${lists.all.length}` : ''}
           </button>
         </div>
+        <div className="type-filter" role="group" aria-label="Filter by type">
+          {typesForGen(game.gen).map((t) => {
+            const on = typeFilter.includes(t);
+            return (
+              <button
+                key={t}
+                className={`type-chip${on ? ' on' : ''}`}
+                style={on ? { background: TYPE_COLORS[t] } : { ['--dot' as any]: TYPE_COLORS[t] }}
+                onClick={() => toggleType(t)}
+                aria-pressed={on}
+              >
+                {pretty(t)}
+              </button>
+            );
+          })}
+        </div>
       </header>
 
       {error && <p className="empty">Couldn't load data. Check your connection.<br /><small>{error}</small></p>}
       {!list && !error && <ListSkeleton />}
-      {list && filtered.length === 0 && <p className="empty">No Pokémon match “{query}”.</p>}
+      {list && filtered.length === 0 && (
+        <p className="empty">
+          No {typeFilter.map(pretty).join(' + ')} Pokémon{query ? ` match “${query}”` : ' here'}.
+          {typeFilter.length > 0 && <><br /><button className="text-btn" onClick={() => setTypeFilter([])}>Clear type filter</button></>}
+        </p>
+      )}
 
       <ul className="dex-list">
         {filtered.map((p) => (

@@ -1,0 +1,233 @@
+{
+  "game": "heartgold-soulsilver",
+  "starters": [
+    "chikorita",
+    "cyndaquil",
+    "totodile"
+  ],
+  "unlocks": {
+    "old-rod": "gym2",
+    "headbutt": "gym3",
+    "good-rod": "gym4",
+    "rock-smash": "gym4",
+    "surf": "gym5"
+  },
+  "checkpoints": [
+    {
+      "id": "gym1",
+      "label": "Falkner",
+      "place": "Violet City",
+      "opponents": [
+        "flying",
+        "normal"
+      ],
+      "aceLevel": 13,
+      "newAreas": [
+        "new-bark-town-area",
+        "johto-route-29-area",
+        "johto-route-46-area",
+        "cherrygrove-city-area",
+        "johto-route-30-area",
+        "johto-route-31-area",
+        "dark-cave-violet-city-entrance",
+        "violet-city-area",
+        "sprout-tower-2f",
+        "sprout-tower-3f"
+      ],
+      "items": []
+    },
+    {
+      "id": "gym2",
+      "label": "Bugsy",
+      "place": "Azalea Town",
+      "opponents": [
+        "bug",
+        "poison",
+        "flying"
+      ],
+      "aceLevel": 17,
+      "newAreas": [
+        "violet-city-poke-mart",
+        "johto-route-32-area",
+        "ruins-of-alph-outside",
+        "ruins-of-alph-interior-a",
+        "union-cave-1f",
+        "union-cave-b1f",
+        "johto-route-33-area",
+        "azalea-town-area",
+        "slowpoke-well-1f"
+      ],
+      "items": []
+    },
+    {
+      "id": "gym3",
+      "label": "Whitney",
+      "place": "Goldenrod City",
+      "opponents": [
+        "normal"
+      ],
+      "aceLevel": 19,
+      "newAreas": [
+        "ilex-forest-area",
+        "johto-route-34-area",
+        "goldenrod-city-game-corner",
+        "goldenrod-city-department-store-5f",
+        "goldenrod-city-north-gate",
+        "johto-route-35-area",
+        "national-park-area",
+        "johto-route-36-area"
+      ],
+      "items": []
+    },
+    {
+      "id": "gym4",
+      "label": "Morty",
+      "place": "Ecruteak City",
+      "opponents": [
+        "ghost",
+        "poison"
+      ],
+      "aceLevel": 25,
+      "newAreas": [
+        "johto-route-37-area",
+        "ecruteak-city-area",
+        "burned-tower-1f",
+        "burned-tower-b1f",
+        "goldenrod-city-bills-house",
+        "johto-route-38-area",
+        "johto-route-39-area",
+        "olivine-city-area",
+        "johto-sea-route-40-area"
+      ],
+      "items": []
+    },
+    {
+      "id": "gym5",
+      "label": "Chuck",
+      "place": "Cianwood City",
+      "opponents": [
+        "fighting",
+        "water"
+      ],
+      "aceLevel": 30,
+      "newAreas": [
+        "johto-sea-route-41-area",
+        "cianwood-city-area",
+        "cianwood-city-kirks-house",
+        "cianwood-city-pokemon-center",
+        "union-cave-b2f",
+        "slowpoke-well-b1f",
+        "ruins-of-alph-interior-b",
+        "ruins-of-alph-interior-c",
+        "ruins-of-alph-interior-d"
+      ],
+      "items": []
+    },
+    {
+      "id": "gym6",
+      "label": "Jasmine",
+      "place": "Olivine City",
+      "opponents": [
+        "steel",
+        "electric",
+        "ground"
+      ],
+      "aceLevel": 35,
+      "newAreas": [
+        "johto-route-47-area",
+        "johto-route-47-cave-gate",
+        "johto-route-47-inside-cave",
+        "johto-route-48-area"
+      ],
+      "items": [
+        "kings-rock"
+      ]
+    },
+    {
+      "id": "gym7",
+      "label": "Pryce",
+      "place": "Mahogany Town",
+      "opponents": [
+        "ice",
+        "water",
+        "ground"
+      ],
+      "aceLevel": 34,
+      "newAreas": [
+        "olivine-city-gym",
+        "johto-route-42-area",
+        "mt-mortar-1f",
+        "mt-mortar-lower-cave",
+        "johto-route-43-area",
+        "lake-of-rage-area",
+        "team-rocket-hq-area"
+      ],
+      "items": []
+    },
+    {
+      "id": "gym8",
+      "label": "Clair",
+      "place": "Blackthorn City",
+      "opponents": [
+        "dragon",
+        "water",
+        "flying"
+      ],
+      "aceLevel": 41,
+      "newAreas": [
+        "johto-route-44-area",
+        "ice-path-1f",
+        "ice-path-b1f",
+        "ice-path-b2f",
+        "ice-path-b3f",
+        "blackthorn-city-area",
+        "johto-route-45-area",
+        "dark-cave-blackthorn-city-entrance",
+        "whirl-islands-1f",
+        "whirl-islands-b1f",
+        "whirl-islands-b2f",
+        "whirl-islands-b3f",
+        "bell-tower-2f",
+        "bell-tower-3f",
+        "bell-tower-4f",
+        "bell-tower-5f",
+        "bell-tower-6f",
+        "bell-tower-7f",
+        "bell-tower-8f",
+        "bell-tower-9f",
+        "bell-tower-10f"
+      ],
+      "items": []
+    },
+    {
+      "id": "elite4",
+      "label": "Elite Four & Lance",
+      "place": "Indigo Plateau",
+      "opponents": [
+        "psychic",
+        "flying",
+        "ice",
+        "water",
+        "poison",
+        "bug",
+        "steel",
+        "fighting",
+        "rock",
+        "ground",
+        "dark",
+        "grass",
+        "ghost",
+        "fire",
+        "dragon"
+      ],
+      "aceLevel": 50,
+      "newAreas": [
+        "dragons-den-area",
+        "mt-mortar-upper-cave",
+        "mt-mortar-b1f",
+        "tohjo-falls-area"
+      ],
+      "items": []
+    }
+  ]
+}
